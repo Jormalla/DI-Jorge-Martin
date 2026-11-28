@@ -184,8 +184,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             // Si quiere eliminar - lo elimina
             if (respuesta == JOptionPane.YES_OPTION) {
                 try {
-                    gestor.guardarClientes(clientes);
                     clientes.remove(fila); // quita al cliente de la lista
+                    gestor.guardarClientes(clientes);
                     completarTabla(clientes); // vuelve a RECONSTRUIR la tabla
 
                     // ERROR AL INTENTAR GUARDAR LOS CLIENTES
