@@ -13,4 +13,5 @@ public class ColorDisenio {
     public static final String GRIS = "#727272";
     public static final String BLANCO = "#ffffff";
     public static final String ROJO = "#ff0000";
+    public static final String ROJO_OSCURO = "#740000";
 };

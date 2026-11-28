@@ -8,17 +8,25 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.JButton;
 import javax.swing.JOptionPane;
+import javax.swing.JTable;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 
 import dam.di.config.Config;
+import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.entidades.Cliente;
 import dam.di.enums.Plan;
 import dam.di.exceptions.ArchivoCorruptoException;
 import dam.di.gestores.GestorClientes;
+
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Font;
+import java.awt.event.MouseEvent;
 
 /**
  *
@@ -30,6 +38,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .getLogger(VentanaPrincipal.class.getName());
 
     private List<Cliente> clientes = new ArrayList<>();
+    private int filaPulsada = -1;
 
     /**
      * Creates new form VentanaPrincipal
@@ -40,8 +49,27 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         // ======= DETECTA EL CLICK EN LA TABLA ======
         tablaClientes.addMouseListener(new java.awt.event.MouseAdapter() {
             @Override
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
+            public void mouseClicked(MouseEvent evt) {
                 tablaClientesMouseClicked(evt);
+            }
+
+            // Para los botones eliminar de la tabla, detecta si se mantiene pulsado el
+            // raton
+            @Override
+            public void mousePressed(MouseEvent evt) {
+                // Si se pulsa sobre la columna Eliminar, recuerda en qué fila
+                if (tablaClientes.columnAtPoint(evt.getPoint()) == Config.COL_BORRAR) {
+                    filaPulsada = tablaClientes.rowAtPoint(evt.getPoint());
+                    tablaClientes.repaint(); // vuelve a colorear el boton de la tabla para que se vea oscuro
+                }
+            }
+
+            // Detecta si el raton dejo de pulsarse para los botones de eliminar
+            @Override
+            public void mouseReleased(java.awt.event.MouseEvent evt) {
+                // Al soltar el ratón, el botón vuelve a su color normal
+                filaPulsada = -1;
+                tablaClientes.repaint();
             }
         });
 
@@ -51,6 +79,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaClientes.setDefaultRenderer(String.class, centrado); // El check ya aparece centrado, no necesito centrarlo
         ((DefaultTableCellRenderer) tablaClientes.getTableHeader().getDefaultRenderer())
                 .setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Le añade un boton eliminar en la ultima columna
+        configurarBotonEliminar();
 
         setLocationRelativeTo(null);
         // Aplico el tema
@@ -93,9 +124,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     cliente.isPendiente() ? "POR PAGAR" : "PAGADO",
                     cliente.isActivo() ? "ACTIVO" : "INACTIVO",
                     false, // botón choiceBox para ver
-                    "🗑" // texto que hará de botón para eliminar
+                    "" // se hara uso del metodo configurarBotonEliminar
             });
         }
+    }
+
+    // ==== CREA EL BOTÓN ROJO ELIMINAR EN CADA FILA DE LA TABLA ===== //
+    /**
+     * Método para crear un boton en cada fila para eliminar
+     */
+    private void configurarBotonEliminar() {
+        // En la columna de borrar, cada celda se pone un botón
+        tablaClientes.getColumnModel().getColumn(Config.COL_BORRAR).setCellRenderer(
+                (tabla, valor, seleccionadaFila, seleccionadaCelda, filaDeLaCelda, columnaDeLaCelda) -> {
+                    JButton boton = new JButton("Eliminar"); // botón con el texto
+
+                    // Si es la fila pulsada, usa un rojo más oscuro
+                    Color rojo = Color.decode(ColorDisenio.ROJO);
+                    Color rojoOscuro = Color.decode(ColorDisenio.ROJO_OSCURO);
+                    boton.setBackground(filaDeLaCelda == filaPulsada ? rojoOscuro : rojo);
+
+                    boton.setForeground(Color.decode(ColorDisenio.BLANCO)); // letras blancas
+                    boton.setContentAreaFilled(false); // estas dos líneas hacen que el rojo
+                    boton.setOpaque(true); // se vea también con el tema Nimbus
+                    boton.setFont(new Font("Segoe UI", Font.BOLD, 14)); // Cambia la fuente del botón
+                    return boton; // la celda muestra este botón
+                });
     }
 
     // ============ CLIC EN LA TABLA ============ //
@@ -145,6 +199,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
     // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -169,12 +228,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         zonaTabla.setLayout(new java.awt.BorderLayout());
 
+        tablaClientes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
                 new Object[][] {
                         { null, null, null, null, null, null, null, null }
                 },
                 new String[] {
-                        "Nombre", "Apellidos", "DNI", "Plan", "Estado del pago", "Activo", "Ver", ""
+                        "Nombre", "Apellidos", "DNI", "Plan", "Estado del pago", "Activo", "Seleccionar", ""
                 }) {
             Class[] types = new Class[] {
                     java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
@@ -192,7 +252,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 return canEdit[columnIndex];
             }
         });
+        tablaClientes.setRowHeight(30);
         jScrollPane1.setViewportView(tablaClientes);
+        if (tablaClientes.getColumnModel().getColumnCount() > 0) {
+            tablaClientes.getColumnModel().getColumn(7).setMinWidth(100);
+            tablaClientes.getColumnModel().getColumn(7).setMaxWidth(100);
+        }
 
         zonaTabla.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
