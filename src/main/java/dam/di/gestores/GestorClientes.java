@@ -9,6 +9,7 @@ import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import dam.di.config.Config;
@@ -246,5 +247,41 @@ public class GestorClientes {
             }
         }
         return clientes;
+    }
+
+    /**
+     * Método para guardar los clientes en el csv
+     * 
+     * @param clientes clientes que se van a guardar
+     * @throws IOException si no tiene permisos o no encuentra el archivo
+     */
+    public void guardarClientes(List<Cliente> clientes) throws IOException {
+        clientes.sort(Comparator.comparing(Cliente::getNombre, String.CASE_INSENSITIVE_ORDER));
+        Path archivo = Config.RUTA_BBDD_CLIENTES;
+
+        List<String> lineas = new ArrayList<>();
+        // Añade la cabecera a las lineas que se van a escribir
+        lineas.add(Config.CABECERA_CLIENTES);
+
+        // Escribe a los clientes
+        for (Cliente cliente : clientes) {
+            // Mismo orden y formato que lee cargarClientes()
+            lineas.add(String.join(";",
+                    cliente.getNombre(),
+                    cliente.getApellidos(),
+                    cliente.getDni(),
+                    cliente.getDomicilio() == null ? "null" : cliente.getDomicilio(),
+                    String.valueOf(cliente.getEstatura()),
+                    cliente.getRutaFoto() == null ? "null" : cliente.getRutaFoto().toString(),
+                    String.valueOf(cliente.isActivo()),
+                    String.valueOf(cliente.isPendiente()),
+                    cliente.getPlan().name(),
+                    cliente.getPago().name(),
+                    cliente.getIban() == null ? "" : cliente.getIban()));
+        }
+
+        // Crea el archivo si no existe y escribe las lineas
+        Files.write(archivo, lineas, StandardCharsets.UTF_8);
+
     }
 }
