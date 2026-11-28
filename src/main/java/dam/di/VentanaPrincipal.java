@@ -38,6 +38,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             .getLogger(VentanaPrincipal.class.getName());
 
     private List<Cliente> clientes = new ArrayList<>();
+    private GestorClientes gestor = new GestorClientes();
     private int filaPulsada = -1;
 
     /**
@@ -86,14 +87,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         // Aplico el tema
         Componentes.aplicarTema(this);
-        // CARGA LOS CLIENTES
-        GestorClientes gestor = new GestorClientes();
+
         try {
+            // Carga los clientes
             clientes = gestor.cargarClientes();
             completarTabla(clientes);
             // ERROR - LA APLICACIÓN NO TIENE PERMISOS
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS,
+            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
             System.err.println(e.getMessage());
             System.exit(0);
@@ -145,8 +146,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                     boton.setBackground(filaDeLaCelda == filaPulsada ? rojoOscuro : rojo);
 
                     boton.setForeground(Color.decode(ColorDisenio.BLANCO)); // letras blancas
-                    boton.setContentAreaFilled(false); // estas dos líneas hacen que el rojo
-                    boton.setOpaque(true); // se vea también con el tema Nimbus
                     boton.setFont(new Font("Segoe UI", Font.BOLD, 14)); // Cambia la fuente del botón
                     return boton; // la celda muestra este botón
                 });
@@ -184,8 +183,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
             // Si quiere eliminar - lo elimina
             if (respuesta == JOptionPane.YES_OPTION) {
-                clientes.remove(fila); // quita al cliente de la lista
-                completarTabla(clientes); // vuelve a pintar la tabla
+                try {
+                    gestor.guardarClientes(clientes);
+                    clientes.remove(fila); // quita al cliente de la lista
+                    completarTabla(clientes); // vuelve a RECONSTRUIR la tabla
+
+                    // ERROR AL INTENTAR GUARDAR LOS CLIENTES
+                } catch (IOException e) {
+                    JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
+                            Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+                    System.err.println(e.getMessage());
+                }
             }
         }
     }

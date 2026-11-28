@@ -201,12 +201,12 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
             }
             // ERROR DE PERSMISOS
         } catch (IOException e) {
-            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS,
+            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
             System.err.println(e.getMessage());
             // ERROR DEL ARCHIVO
         } catch (ArchivoCorruptoException ex) {
-             JOptionPane.showMessageDialog(this, Config.MSG_TRABAJADORES_CORRUPTO,
+            JOptionPane.showMessageDialog(this, Config.MSG_TRABAJADORES_CORRUPTO,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
             System.err.println(ex.getMessage());
         }

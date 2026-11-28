@@ -250,22 +250,24 @@ public class GestorClientes {
     }
 
     /**
-     * Método para guardar los clientes en el csv
+     * METODO quw reescribe el csv entero con la lista de clientes que recibe
      * 
      * @param clientes clientes que se van a guardar
      * @throws IOException si no tiene permisos o no encuentra el archivo
      */
     public void guardarClientes(List<Cliente> clientes) throws IOException {
-        clientes.sort(Comparator.comparing(Cliente::getNombre, String.CASE_INSENSITIVE_ORDER));
         Path archivo = Config.RUTA_BBDD_CLIENTES;
 
+        // Copia ordenada por nombre
+        List<Cliente> ordenados = new ArrayList<>(clientes);
+        ordenados.sort(Comparator.comparing(Cliente::getNombre, String.CASE_INSENSITIVE_ORDER));
+
+        // Pone la cabecera en primera línea
         List<String> lineas = new ArrayList<>();
-        // Añade la cabecera a las lineas que se van a escribir
         lineas.add(Config.CABECERA_CLIENTES);
 
-        // Escribe a los clientes
-        for (Cliente cliente : clientes) {
-            // Mismo orden y formato que lee cargarClientes()
+        // Escribe los clientes
+        for (Cliente cliente : ordenados) {
             lineas.add(String.join(";",
                     cliente.getNombre(),
                     cliente.getApellidos(),
@@ -280,8 +282,7 @@ public class GestorClientes {
                     cliente.getIban() == null ? "" : cliente.getIban()));
         }
 
-        // Crea el archivo si no existe y escribe las lineas
+        // Vacía el archivo y escribe todas las líneas de cero
         Files.write(archivo, lineas, StandardCharsets.UTF_8);
-
     }
 }
