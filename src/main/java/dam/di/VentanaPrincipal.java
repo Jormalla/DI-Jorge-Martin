@@ -78,11 +78,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         });
 
         // ========== Centrar contenidos tabla, incluyendo titulos ========= //
-        DefaultTableCellRenderer centrado = new DefaultTableCellRenderer();
-        centrado.setHorizontalAlignment(SwingConstants.CENTER);
-        tablaClientes.setDefaultRenderer(String.class, centrado); // El check ya aparece centrado, no necesito centrarlo
+
         ((DefaultTableCellRenderer) tablaClientes.getTableHeader().getDefaultRenderer())
                 .setHorizontalAlignment(SwingConstants.CENTER);
+
+        // Cambia el tamaño de la cabecera
+        tablaClientes.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 18));
 
         // Le añade un boton eliminar en la ultima columna
         configurarBotonEliminar();
@@ -92,6 +93,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         Componentes.aplicarTema(this);
         Componentes.ponerPlaceholder(tfbuscador, Config.PLACEHOLDER_BUSCADOR_CLIENTES);
 
+        // Cambio el botón salir a color rojo
+        btnSalir.setBackground(Color.decode(ColorDisenio.ROJO));
         try {
             // Carga los clientes
             clientes = gestor.cargarClientes();
@@ -263,6 +266,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -284,9 +289,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ayudaMenu = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("STEM - GYM - Ventana principal");
 
         zonaTabla.setLayout(new java.awt.BorderLayout());
 
+        tablaClientes.setBackground(new java.awt.Color(102, 102, 102));
+        tablaClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         tablaClientes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -323,10 +331,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(zonaTabla, java.awt.BorderLayout.CENTER);
 
-        zonaNorte.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        zonaNorte.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 50, 1));
 
         tfbuscador.setColumns(30);
-        tfbuscador.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        tfbuscador.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         tfbuscador.setHorizontalAlignment(javax.swing.JTextField.LEFT);
         tfbuscador.setText("Buscar Cliente ...");
         tfbuscador.setMaximumSize(new java.awt.Dimension(70, 70));
@@ -336,12 +344,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(zonaNorte, java.awt.BorderLayout.PAGE_START);
 
+        zonaBotones.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 1, 1, 1));
         zonaBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
+        btnSalir.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnSalir.setText("Salir");
         btnSalir.addActionListener(this::btnSalirActionPerformed);
         zonaBotones.add(btnSalir);
 
+        btnCerrarSesion.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnCerrarSesion.setText("Cerrar Sesión");
         btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
         zonaBotones.add(btnCerrarSesion);

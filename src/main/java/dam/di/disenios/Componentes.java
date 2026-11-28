@@ -1,6 +1,9 @@
 package dam.di.disenios;
 
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
@@ -11,6 +14,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.JTable;
 
 /**
  * Componentes
@@ -86,9 +90,6 @@ public class Componentes {
 
     /**
      * Aplica a todos los componentes los colores del programa
-     * <p>
-     * {@link javax.swing.JOptionPane}.
-     * </p>
      *
      * @param contenedor El contenedor raíz donde se aplicara el estilo
      */
@@ -108,10 +109,65 @@ public class Componentes {
             } else if (componente instanceof JButton) {
                 componente.setBackground(Color.decode(ColorDisenio.NEGRO));
                 componente.setForeground(Color.decode(ColorDisenio.BLANCO));
+
                 // Aplica el tema al textfield
             } else if (componente instanceof JTextField) {
                 componente.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
                 componente.setForeground(Color.decode(ColorDisenio.BLANCO));
+
+                // Aplica el tema oscuro metálico a la barra de menú
+            } else if (componente instanceof javax.swing.JMenuBar) {
+                javax.swing.JMenuBar barra = (javax.swing.JMenuBar) componente;
+                barra.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
+                barra.setBorder(
+                        javax.swing.BorderFactory.createMatteBorder(0, 0, 1, 0, Color.decode(ColorDisenio.NEGRO)));
+
+                // Pone el texto blanco a cada opción del menú
+                for (int i = 0; i < barra.getMenuCount(); i++) {
+                    javax.swing.JMenu menu = barra.getMenu(i);
+                    if (menu != null) {
+                        menu.setForeground(Color.decode(ColorDisenio.BLANCO));
+                    }
+                }
+
+                // Aplica el tema a la tabla y su cabecera
+            } else if (componente instanceof JTable) {
+                JTable tabla = (JTable) componente;
+                tabla.setForeground(Color.decode(ColorDisenio.BLANCO));
+                tabla.setGridColor(Color.decode(ColorDisenio.BLANCO));
+                tabla.setSelectionBackground(Color.decode(ColorDisenio.AZUL_SELECCION));
+                tabla.setSelectionForeground(Color.decode(ColorDisenio.BLANCO));
+
+                // Alterna el color entre filas pares e impares
+                DefaultTableCellRenderer renderCebra = new DefaultTableCellRenderer() {
+                    @Override
+                    public Component getTableCellRendererComponent(JTable tabla, Object valor,
+                            boolean isSeleccionado, boolean tieneFocus, int fila, int columna) {
+                        Component celda = super.getTableCellRendererComponent(
+                                tabla, valor, isSeleccionado, tieneFocus, fila, columna);
+
+                        // No esta seleccionado le aplica el tema normal
+                        if (!isSeleccionado) {
+                            // FIla par
+                            if (fila % 2 == 0) {
+                                celda.setBackground(Color.decode(ColorDisenio.GRIS_FILAS_PAR));
+                                // fila impar
+                            } else {
+                                celda.setBackground(Color.decode(ColorDisenio.GRIS_FILAS_INPAR));
+                            }
+                            celda.setForeground(Color.decode(ColorDisenio.BLANCO));
+                        }
+                        setHorizontalAlignment(SwingConstants.CENTER);
+                        return celda;
+                    }
+                };
+                tabla.setDefaultRenderer(String.class, renderCebra);
+
+                // Diseño a cabecera
+                if (tabla.getTableHeader() != null) {
+                    tabla.getTableHeader().setBackground(Color.decode(ColorDisenio.GRIS));
+                    tabla.getTableHeader().setForeground(Color.decode(ColorDisenio.BLANCO));
+                }
             }
 
             // Si el componente actual tiene otros elementos dentro, se llama de nuevo al
@@ -120,6 +176,6 @@ public class Componentes {
                 aplicarTema((Container) componente);
             }
         }
-
     }
+
 }
