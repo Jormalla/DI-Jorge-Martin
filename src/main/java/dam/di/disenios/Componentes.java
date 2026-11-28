@@ -33,7 +33,7 @@ public class Componentes {
         campo.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
-                // Si tiene el texto de ayuda, lo borra y cambia el color a negro
+                // Si tiene el texto de ayuda, lo borra y cambia el color al blanco
                 if (campo.getText().equals(textoAyuda)) {
                     campo.setText("");
                     campo.setForeground(Color.decode(ColorDisenio.BLANCO));
@@ -66,7 +66,7 @@ public class Componentes {
         campo.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent e) {
-                // Si tiene el texto de ayuda, lo borra y cambia el color a negro
+                // Si tiene el texto de ayuda, lo borra y cambia el color a BLANCO
                 if (new String(campo.getPassword()).equals(textoAyuda)) {
                     campo.setText("");
                     campo.setForeground(Color.decode(ColorDisenio.BLANCO));

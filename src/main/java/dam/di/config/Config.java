@@ -27,6 +27,7 @@ public class Config {
     // ========== CLIENTES =========== //
     public static final String CABECERA_CLIENTES = "NOMBRE;APELLIDOS;DNI;DOMICILIO;ESTATURA;FOTO;ACTIVO;PENDIENTE;PLAN;PAGO;IBAN";
     public static final int NUM_COLUMNAS_CLIENTES = CABECERA_CLIENTES.trim().split(";").length;
+    public static final String PLACEHOLDER_BUSCADOR_CLIENTES = "Buscar cliente ...";
 
     // ============ MENSAJES ALERTAS =========== //
     public static final String MSG_TITULO_ERROR = "ERROR";
@@ -55,4 +56,5 @@ public class Config {
     // =========== TABLA ============ //
     public static final int COL_EDITAR = 6;
     public static final int COL_BORRAR = 7;
+    public static final int COL_DNI = 2;
 }

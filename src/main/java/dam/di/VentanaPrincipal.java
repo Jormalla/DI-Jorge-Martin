@@ -26,6 +26,7 @@ import dam.di.gestores.GestorClientes;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
 /**
@@ -46,6 +47,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        clienteMenu.requestFocusInWindow(); // quito el foco del buscador y lo pongo en el menu
+        // pone el placeholder al buscador
 
         // ======= DETECTA EL CLICK EN LA TABLA ======
         tablaClientes.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -87,11 +90,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         // Aplico el tema
         Componentes.aplicarTema(this);
+        Componentes.ponerPlaceholder(tfbuscador, Config.PLACEHOLDER_BUSCADOR_CLIENTES);
 
         try {
             // Carga los clientes
             clientes = gestor.cargarClientes();
             completarTabla(clientes);
+
+            // ====== activo la detección de las teclas y las aplico al buscador========= //
+            tfbuscador.addKeyListener(new java.awt.event.KeyAdapter() {
+                @Override
+                public void keyReleased(KeyEvent evt) {
+                    filtrarClientes();
+                }
+            });
+
             // ERROR - LA APLICACIÓN NO TIENE PERMISOS
         } catch (IOException e) {
             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
@@ -106,6 +119,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             System.exit(0);
         }
 
+    }
+
+    /**
+     * Método que permite filtrar los clientes escritos en el buscador. Solo se
+     * visualizan los que coinciden
+     */
+    private void filtrarClientes() {
+        String textoBuscador = tfbuscador.getText().trim().toLowerCase();
+
+        // Si está vacío o tiene el texto por defecto, muestra todos
+        if (textoBuscador.isEmpty() || textoBuscador.equals(Config.PLACEHOLDER_BUSCADOR_CLIENTES.toLowerCase())) {
+            completarTabla(clientes);
+            return;
+        }
+
+        // Mira a ver si coinciden nombre y apellidos
+        List<Cliente> clientesFiltrados = new ArrayList<>();
+        for (Cliente cliente : clientes) {
+            if ((cliente.getNombre().toLowerCase() + " " + cliente.getApellidos().toLowerCase())
+                    .contains(textoBuscador)) {
+                clientesFiltrados.add(cliente);
+            }
+        }
+
+        // Completa la tabla de nuevo pero ahora con las coincidencias
+        completarTabla(clientesFiltrados);
     }
 
     /**
@@ -176,23 +215,35 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
             // ===== CLIC EN LA PAPELERA - PARA ELIMINAR =====
         } else if (columna == Config.COL_BORRAR) {
-            int respuesta = JOptionPane.showConfirmDialog(this,
-                    "¿Deseas eliminar a " + clientes.get(fila).getNombre() + " " + clientes.get(fila).getApellidos()
-                            + "?\nEste cambio es irreversible",
-                    Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+            String dniSeleccionado = (String) datosTabla.getValueAt(fila, Config.COL_DNI); // Columna del dni
+            Cliente clienteAEliminar = null;
 
-            // Si quiere eliminar - lo elimina
-            if (respuesta == JOptionPane.YES_OPTION) {
-                try {
-                    clientes.remove(fila); // quita al cliente de la lista
-                    gestor.guardarClientes(clientes);
-                    completarTabla(clientes); // vuelve a RECONSTRUIR la tabla
+            // Compara dnis y escoge al que coincida con el dni
+            for (Cliente cliente : clientes) {
+                if (cliente.getDni().equals(dniSeleccionado)) {
+                    clienteAEliminar = cliente;
+                    break;
+                }
+            }
 
-                    // ERROR AL INTENTAR GUARDAR LOS CLIENTES
-                } catch (IOException e) {
-                    JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
-                            Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
-                    System.err.println(e.getMessage());
+            // Hay un cliente seleccionado - pregunta para eliminarlo
+            if (clienteAEliminar != null) {
+                int respuesta = JOptionPane.showConfirmDialog(this,
+                        "¿Deseas eliminar a " + clienteAEliminar.getNombre() + " " + clienteAEliminar.getApellidos()
+                                + "?\nEste cambio es irreversible",
+                        Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+
+                // Acepta eliminarlo - se elimina
+                if (respuesta == JOptionPane.YES_OPTION) {
+                    try {
+                        clientes.remove(clienteAEliminar);
+                        gestor.guardarClientes(clientes);
+                        filtrarClientes(); // Reconstruye la tabla manteniendo el texto buscado
+                    } catch (IOException e) {
+                        JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
+                                Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+                        System.err.println(e.getMessage());
+                    }
                 }
             }
         }
@@ -276,10 +327,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tfbuscador.setColumns(30);
         tfbuscador.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tfbuscador.setHorizontalAlignment(javax.swing.JTextField.LEFT);
-        tfbuscador.setText("Buscar Cliente ...");
         tfbuscador.setMaximumSize(new java.awt.Dimension(70, 70));
         tfbuscador.setMinimumSize(new java.awt.Dimension(70, 70));
         tfbuscador.addActionListener(this::tfbuscadorActionPerformed);
+        tfbuscador.setText("");
         zonaNorte.add(tfbuscador);
 
         getContentPane().add(zonaNorte, java.awt.BorderLayout.PAGE_START);
