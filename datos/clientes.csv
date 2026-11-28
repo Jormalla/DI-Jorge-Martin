@@ -1,2 +1,101 @@
-NOMBRE;APELLIDOS;DNI;DOMICILIO;ESTATURA;FOTO;ACTIVO;PENDIENTE;PLAN;PAGO;IBAN
-Jorge;Martin;12345678Z;Calle Alcorcon 1;177;null;true;false;MENSUAL;EFECTIVO;
+nombre;apellidos;dni;domicilio;estatura;foto;activo;pendiente;plan;pago;iban
+Diego;Perez Rodriguez;46913810C;null;-1;null;true;false;MENSUAL;CUENTA;ES0911001700641123456700
+Victor;Castro Martinez;66629388K;Avenida de la Constitucion 4;155;fotos/cliente_2.jpg;true;false;MENSUAL;CUENTA;ES7211011707771124691267
+Rafael;Santos Medina;66306997K;Plaza de España 58;187;fotos/cliente_3.jpg;true;true;MENSUAL;CUENTA;ES3811021714901125925834
+Lucia;Torres Romero;30868105N;Calle Gran Via 98;171;fotos/cliente_4.jpg;false;false;DIARIO;TARJETA;
+Silvia;Alvarez Gonzalez;71662963T;Calle Colon 16;174;null;false;false;SEMANAL;CUENTA;ES5611041728271128394968
+Isabel;Rubio Hernandez;19335534D;Avenida de la Constitucion 85;164;fotos/cliente_6.jpg;true;true;MENSUAL;EFECTIVO;
+Laura;Romero Molina;58966946Y;Avenida de Andalucia 48;172;fotos/cliente_7.jpg;true;false;SEMANAL;CUENTA;ES8511061742531130864102
+David;Sanz Iglesias;32969840F;Calle Colon 94;165;fotos/cliente_8.jpg;false;false;SEMANAL;CUENTA;ES5111071749661132098669
+Julia;Moreno Cortes;53524491H;Avenida de la Constitucion 30;152;null;true;false;MENSUAL;EFECTIVO;
+Andrea;Santos Navarro;38538251A;Calle Princesa 51;191;fotos/cliente_10.jpg;true;false;MENSUAL;CUENTA;ES8011091763921134567803
+Julia;Castro Alvarez;67503414R;Avenida de America 52;173;fotos/cliente_11.jpg;true;true;SEMANAL;TARJETA;
+Juan;Cano Fernandez;24716857E;Calle Alcala 81;160;fotos/cliente_12.jpg;true;false;MENSUAL;TARJETA;
+Laura;Sanz Molina;43744231W;Calle Colon 111;150;null;true;false;SEMANAL;TARJETA;
+Marcos;Medina Torres;24972279Y;Avenida de Europa 56;160;fotos/cliente_14.jpg;true;true;SEMANAL;TARJETA;
+Rocio;Cano Ruiz;78139880W;Paseo de la Castellana 112;190;fotos/cliente_15.jpg;true;false;SEMANAL;EFECTIVO;
+Jesus;Vazquez Cano;31682744Z;null;184;fotos/cliente_16.jpg;true;true;MENSUAL;CUENTA;ES5911151805811141975205
+Maria;Suarez Rodriguez;25014631S;Calle Goya 113;169;null;true;false;SEMANAL;EFECTIVO;
+Juan;Lozano Suarez;19289546K;Calle Colon 99;158;fotos/cliente_18.jpg;false;false;SEMANAL;EFECTIVO;
+Sergio;Delgado Sanz;66792612Z;Calle Gran Via 119;184;fotos/cliente_19.jpg;true;false;SEMANAL;TARJETA;
+Cristina;Garrido Medina;60119651C;Calle Serrano 116;183;fotos/cliente_20.jpg;true;false;MENSUAL;TARJETA;
+Manuel;Marin Ortiz;40885476D;Avenida de America 29;-1;null;false;true;MENSUAL;EFECTIVO;
+David;Gonzalez Torres;19510312X;Paseo de Gracia 31;167;fotos/cliente_22.jpg;true;false;MENSUAL;CUENTA;ES3811211847701149382607
+Andrea;Rubio Morales;42614537E;Calle Princesa 104;176;fotos/cliente_23.jpg;false;false;DIARIO;TARJETA;
+Lucia;Ramirez Molina;17270733X;Paseo de la Castellana 8;175;fotos/cliente_24.jpg;true;true;MENSUAL;EFECTIVO;
+Rafael;Hernandez Castro;70211891K;Calle Alcala 55;161;null;true;false;MENSUAL;TARJETA;
+Julia;Sanchez Fernandez;11980765L;Calle Real 119;198;fotos/cliente_26.jpg;true;false;DIARIO;TARJETA;
+Pedro;Gil Fernandez;32097220F;Calle Velazquez 1;174;fotos/cliente_27.jpg;true;true;DIARIO;TARJETA;
+Lucia;Castillo Lozano;75319931Z;Calle Alcala 25;168;fotos/cliente_28.jpg;true;false;SEMANAL;CUENTA;ES1711271889591156790009
+Francisco;Guerrero Navarro;17672593Z;Avenida de la Constitucion 75;180;null;true;true;MENSUAL;EFECTIVO;
+Rocio;Martinez Ruiz;19196777B;Calle Sol 9;193;fotos/cliente_30.jpg;true;false;SEMANAL;EFECTIVO;
+Alba;Sanz Gonzalez;21003626A;null;176;fotos/cliente_31.jpg;true;false;DIARIO;TARJETA;
+Pedro;Garrido Santos;52169044F;Plaza de España 34;175;fotos/cliente_32.jpg;false;false;DIARIO;TARJETA;
+Mario;Lopez Garcia;71510041M;Calle Sol 73;156;null;false;false;DIARIO;EFECTIVO;
+Ana;Lopez Muñoz;59597086S;Avenida de Europa 21;178;fotos/cliente_34.jpg;true;true;SEMANAL;CUENTA;ES9311331931481164197411
+Beatriz;Garcia Garrido;50181935Y;Paseo de la Castellana 113;158;fotos/cliente_35.jpg;true;true;SEMANAL;CUENTA;ES5911341938611165431978
+Jesus;Romero Alonso;38270233G;Calle Cervantes 27;193;fotos/cliente_36.jpg;true;false;DIARIO;TARJETA;
+Francisco;Martinez Iglesias;66851377Z;Calle San Juan 6;150;null;true;false;DIARIO;EFECTIVO;
+Victor;Blanco Ortiz;67403166X;Calle Colon 2;157;fotos/cliente_38.jpg;false;true;MENSUAL;CUENTA;ES4311371959111169135679
+Jose;Vazquez Marin;29876811H;Avenida del Puerto 17;152;fotos/cliente_39.jpg;true;true;MENSUAL;TARJETA;
+Pedro;Cortes Muñoz;23796726Y;Calle Goya 100;185;fotos/cliente_40.jpg;true;false;SEMANAL;CUENTA;ES7211391973371171604813
+Jesus;Muñoz Jimenez;33763566A;Avenida del Puerto 4;-1;null;false;true;DIARIO;CUENTA;ES3811401980501172839380
+Victor;Muñoz Romero;31367172W;Paseo de la Castellana 49;152;fotos/cliente_42.jpg;true;false;DIARIO;TARJETA;
+Alberto;Moreno Moreno;13176186S;Calle Gran Via 52;171;fotos/cliente_43.jpg;true;false;DIARIO;TARJETA;
+Jorge;Ortega Gil;54446182F;Calle Mayor 15;166;fotos/cliente_44.jpg;false;true;DIARIO;EFECTIVO;
+Javier;Sanz Serrano;56397338G;Calle Cervantes 56;188;null;true;false;SEMANAL;EFECTIVO;
+Sergio;Gonzalez Santos;68526649N;null;150;fotos/cliente_46.jpg;true;true;SEMANAL;CUENTA;ES5111452015261179012215
+Victor;Guerrero Garrido;36445607Z;Calle Goya 56;154;fotos/cliente_47.jpg;true;true;SEMANAL;TARJETA;
+Adrian;Perez Lozano;50308572M;Paseo de Gracia 40;192;fotos/cliente_48.jpg;true;false;DIARIO;CUENTA;ES8011472029521181481349
+Carlos;Hernandez Ramirez;60888017W;Avenida de Andalucia 79;186;null;true;false;MENSUAL;TARJETA;
+Luis;Diaz Serrano;53251559G;Calle Serrano 57;178;fotos/cliente_50.jpg;true;false;SEMANAL;EFECTIVO;
+Adrian;Martinez Alonso;79182797F;Calle Sol 43;155;fotos/cliente_51.jpg;true;true;SEMANAL;TARJETA;
+Angel;Hernandez Martin;13278320Y;Avenida de la Constitucion 32;180;fotos/cliente_52.jpg;true;true;DIARIO;TARJETA;
+Diego;Rubio Hernandez;61536717X;Calle Princesa 52;165;null;false;false;MENSUAL;TARJETA;
+Angel;Ruiz Castillo;79519112Q;Calle Serrano 7;185;fotos/cliente_54.jpg;true;true;DIARIO;EFECTIVO;
+Sara;Garrido Delgado;52587010V;Calle Serrano 79;196;fotos/cliente_55.jpg;true;false;SEMANAL;TARJETA;
+Alejandro;Guerrero Morales;70407340Q;Calle San Juan 97;165;fotos/cliente_56.jpg;true;false;SEMANAL;TARJETA;
+Diego;Muñoz Romero;69038700Z;Calle Real 92;168;null;true;false;SEMANAL;EFECTIVO;
+Carlos;Martin Moreno;61410126B;Calle Alcala 91;163;fotos/cliente_58.jpg;false;false;SEMANAL;TARJETA;
+Marta;Fernandez Diaz;66390708N;Calle Velazquez 116;187;fotos/cliente_59.jpg;true;false;SEMANAL;TARJETA;
+Paula;Garcia Dominguez;50079111S;Calle Velazquez 110;176;fotos/cliente_60.jpg;true;true;SEMANAL;EFECTIVO;
+Raquel;Moreno Romero;68496914Q;null;-1;null;true;false;SEMANAL;CUENTA;ES0411602120431197530720
+Cristina;Lozano Jimenez;72732043V;Calle Alcala 80;184;fotos/cliente_62.jpg;false;false;SEMANAL;CUENTA;ES6711612127561198765287
+Manuel;Martinez Medina;67527432F;Calle Alcala 111;179;fotos/cliente_63.jpg;false;false;DIARIO;EFECTIVO;
+Sara;Navarro Torres;60885459C;Calle San Juan 97;176;fotos/cliente_64.jpg;true;false;MENSUAL;CUENTA;ES9611632141821201234421
+Patricia;Fernandez Dominguez;40094589T;Calle Real 100;191;null;false;false;MENSUAL;EFECTIVO;
+Manuel;Nuñez Martin;42016960P;Calle Alcala 61;192;fotos/cliente_66.jpg;false;true;DIARIO;CUENTA;ES1711652155191203703555
+Sergio;Prieto Vazquez;32520277W;Calle Sol 78;197;fotos/cliente_67.jpg;true;true;MENSUAL;TARJETA;
+Javier;Marin Rodriguez;51870192V;Avenida de America 87;174;fotos/cliente_68.jpg;true;true;MENSUAL;CUENTA;ES4611672169451206172689
+Ruben;Iglesias Muñoz;23676961W;Avenida de Europa 109;193;null;true;false;SEMANAL;EFECTIVO;
+Ana;Castro Serrano;59737181V;Calle Real 65;191;fotos/cliente_70.jpg;true;true;DIARIO;EFECTIVO;
+Lucia;Vazquez Iglesias;71705170W;Calle Alcala 56;161;fotos/cliente_71.jpg;true;true;DIARIO;CUENTA;ES4111702190841209876390
+Patricia;Prieto Morales;72394301F;Avenida del Puerto 106;196;fotos/cliente_72.jpg;true;false;MENSUAL;EFECTIVO;
+Fernando;Blanco Muñoz;72372114S;Avenida de America 79;192;null;true;false;DIARIO;EFECTIVO;
+Raquel;Diaz Dominguez;44675473C;Calle Cervantes 36;188;fotos/cliente_74.jpg;true;false;MENSUAL;CUENTA;ES2511732211341213580091
+Rafael;Martinez Muñoz;64549859Z;Calle Princesa 72;198;fotos/cliente_75.jpg;true;false;SEMANAL;TARJETA;
+Elena;Rodriguez Martinez;49491631R;null;164;fotos/cliente_76.jpg;true;false;SEMANAL;CUENTA;ES5411752225601216049225
+Isabel;Morales Ortiz;56138336M;Avenida del Puerto 96;185;null;true;true;DIARIO;TARJETA;
+Sergio;Moreno Perez;35848226N;Calle Cervantes 16;197;fotos/cliente_78.jpg;true;true;MENSUAL;EFECTIVO;
+Pedro;Guerrero Morales;47111151K;Avenida de America 98;183;fotos/cliente_79.jpg;true;true;MENSUAL;TARJETA;
+Angel;Vazquez Ruiz;50569669Y;Calle Mayor 91;184;fotos/cliente_80.jpg;false;false;MENSUAL;CUENTA;ES0411792253231220987493
+Luis;Castillo Gomez;75884623X;Paseo de la Castellana 112;-1;null;false;false;DIARIO;TARJETA;
+Carmen;Ruiz Fernandez;43887075Q;Calle Princesa 15;154;fotos/cliente_82.jpg;true;false;SEMANAL;CUENTA;ES3311812267491223456627
+Francisco;Martin Martin;50780112E;Calle Real 32;157;fotos/cliente_83.jpg;true;false;SEMANAL;CUENTA;ES9611822274621224691194
+Angel;Prieto Delgado;61053474C;Calle Serrano 117;178;fotos/cliente_84.jpg;true;false;DIARIO;TARJETA;
+Andrea;Nuñez Fernandez;23318904D;Calle Gran Via 81;163;null;true;false;MENSUAL;EFECTIVO;
+Julia;Lopez Jimenez;10359129K;Avenida del Puerto 58;194;fotos/cliente_86.jpg;true;false;MENSUAL;TARJETA;
+Ivan;Alonso Castillo;70939053S;Calle Real 88;164;fotos/cliente_87.jpg;true;true;SEMANAL;CUENTA;ES4611862302251229629462
+Adrian;Hernandez Serrano;25405014L;Calle Colon 29;191;fotos/cliente_88.jpg;false;false;MENSUAL;EFECTIVO;
+Francisco;Jimenez Gutierrez;48736657W;Calle Serrano 16;179;null;true;false;DIARIO;CUENTA;ES7511882316511232098596
+Patricia;Suarez Blanco;20796722F;Calle Sol 6;177;fotos/cliente_90.jpg;true;false;MENSUAL;EFECTIVO;
+Angel;Cortes Rubio;12784407H;null;198;fotos/cliente_91.jpg;true;false;MENSUAL;EFECTIVO;
+Paula;Delgado Medina;69355025C;Calle San Juan 24;187;fotos/cliente_92.jpg;true;true;MENSUAL;TARJETA;
+Ana;Ramirez Torres;53091709G;Paseo de la Castellana 110;160;null;true;false;DIARIO;CUENTA;ES2511922344141237036864
+Cristina;Cano Ortiz;14925405S;Calle Serrano 12;170;fotos/cliente_94.jpg;true;false;DIARIO;CUENTA;ES8811932351271238271431
+Antonio;Garrido Castro;72005415M;Avenida del Puerto 7;162;fotos/cliente_95.jpg;true;false;DIARIO;CUENTA;ES5411942358401239505998
+Elena;Cano Fernandez;37321124J;Calle San Juan 71;158;fotos/cliente_96.jpg;true;false;SEMANAL;TARJETA;
+Daniel;Rodriguez Iglesias;42117961Q;Avenida de Andalucia 40;185;null;false;false;MENSUAL;EFECTIVO;
+Sara;Perez Medina;30665654F;Calle Princesa 120;195;fotos/cliente_98.jpg;true;true;DIARIO;TARJETA;
+Paula;Muñoz Molina;29413516N;Calle Velazquez 25;188;fotos/cliente_99.jpg;true;true;MENSUAL;TARJETA;
+Marcos;Ramirez Torres;78147397K;Calle San Juan 106;150;fotos/cliente_100.jpg;true;false;SEMANAL;CUENTA;ES6711992393161245678833
