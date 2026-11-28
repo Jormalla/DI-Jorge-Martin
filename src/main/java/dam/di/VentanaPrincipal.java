@@ -263,7 +263,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         zonaTabla = new javax.swing.JPanel();
@@ -289,31 +289,32 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         tablaClientes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
-                new Object[][] {
-                        { null, null, null, null, null, null, null, null }
-                },
-                new String[] {
-                        "Nombre", "Apellidos", "DNI", "Plan", "Estado del pago", "Activo", "Seleccionar", ""
-                }) {
-            Class[] types = new Class[] {
-                    java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
-                    java.lang.String.class, java.lang.String.class, java.lang.Boolean.class, java.lang.String.class
+            new Object [][] {
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Nombre", "Apellidos", "DNI", "Plan", "Estado del pago", "Activo", "", ""
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class, java.lang.String.class
             };
-            boolean[] canEdit = new boolean[] {
-                    false, false, false, false, false, false, false, false
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
-                return types[columnIndex];
+                return types [columnIndex];
             }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit[columnIndex];
+                return canEdit [columnIndex];
             }
         });
         tablaClientes.setRowHeight(30);
         jScrollPane1.setViewportView(tablaClientes);
         if (tablaClientes.getColumnModel().getColumnCount() > 0) {
+            tablaClientes.getColumnModel().getColumn(6).setMaxWidth(50);
             tablaClientes.getColumnModel().getColumn(7).setMinWidth(100);
             tablaClientes.getColumnModel().getColumn(7).setMaxWidth(100);
         }
@@ -327,10 +328,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tfbuscador.setColumns(30);
         tfbuscador.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         tfbuscador.setHorizontalAlignment(javax.swing.JTextField.LEFT);
+        tfbuscador.setText("Buscar Cliente ...");
         tfbuscador.setMaximumSize(new java.awt.Dimension(70, 70));
         tfbuscador.setMinimumSize(new java.awt.Dimension(70, 70));
         tfbuscador.addActionListener(this::tfbuscadorActionPerformed);
-        tfbuscador.setText("");
         zonaNorte.add(tfbuscador);
 
         getContentPane().add(zonaNorte, java.awt.BorderLayout.PAGE_START);
@@ -347,36 +348,48 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         getContentPane().add(zonaBotones, java.awt.BorderLayout.PAGE_END);
 
-        clienteMenu.setText("Cliente");
+        barraMenu.setPreferredSize(new java.awt.Dimension(163, 35));
+        barraMenu.setRequestFocusEnabled(false);
 
-        nuevoSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N,
-                java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        clienteMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
+        clienteMenu.setText("Cliente");
+        clienteMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        nuevoSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         nuevoSubMenu.setText("Nuevo");
+        nuevoSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        nuevoSubMenu.setBorderPainted(false);
         nuevoSubMenu.addActionListener(this::nuevoSubMenuActionPerformed);
         clienteMenu.add(nuevoSubMenu);
 
-        editarClienteSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E,
-                java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        editarClienteSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         editarClienteSubMenu.setText("Editar");
+        editarClienteSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        editarClienteSubMenu.setBorderPainted(false);
         clienteMenu.add(editarClienteSubMenu);
 
         barraMenu.add(clienteMenu);
 
+        ingresosMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
         ingresosMenu.setText("Ingresos");
+        ingresosMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        planesSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P,
-                java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        planesSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         planesSubMenu.setText("Planes");
+        planesSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         planesSubMenu.addActionListener(this::planesSubMenuActionPerformed);
         ingresosMenu.add(planesSubMenu);
 
         jMenuItem1.setText("Estadísticas");
+        jMenuItem1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
         ingresosMenu.add(jMenuItem1);
 
         barraMenu.add(ingresosMenu);
 
+        ayudaMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
         ayudaMenu.setText("Ayuda");
+        ayudaMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         barraMenu.add(ayudaMenu);
 
         setJMenuBar(barraMenu);
