@@ -28,8 +28,10 @@ public class FormularioCliente extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        datosPersonalesPanel = new javax.swing.JPanel();
-        datosPagoPanel = new javax.swing.JPanel();
+        datosPago = new javax.swing.JPanel();
+        datosPerso = new javax.swing.JPanel();
+        colIzqPerso = new javax.swing.JPanel();
+        colDerechaPerso = new javax.swing.JPanel();
         zonaBotones = new javax.swing.JPanel();
         btnCancelarEliminar = new javax.swing.JButton();
         btnCrearGuardar = new javax.swing.JButton();
@@ -38,35 +40,30 @@ public class FormularioCliente extends javax.swing.JFrame {
         setTitle("STEM-GYM formulario cliente");
         getContentPane().setLayout(new java.awt.BorderLayout(0, 20));
 
-        datosPersonalesPanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14)))); // NOI18N
+        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14)))); // NOI18N
+        datosPago.setLayout(new java.awt.GridLayout(1, 2));
+        getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
 
-        javax.swing.GroupLayout datosPersonalesPanelLayout = new javax.swing.GroupLayout(datosPersonalesPanel);
-        datosPersonalesPanel.setLayout(datosPersonalesPanelLayout);
-        datosPersonalesPanelLayout.setHorizontalGroup(
-            datosPersonalesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 595, Short.MAX_VALUE)
+        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14)))); // NOI18N
+        datosPerso.setLayout(new java.awt.GridLayout(1, 2));
+
+        colIzqPerso.setLayout(new java.awt.GridLayout(5, 2));
+        datosPerso.add(colIzqPerso);
+
+        javax.swing.GroupLayout colDerechaPersoLayout = new javax.swing.GroupLayout(colDerechaPerso);
+        colDerechaPerso.setLayout(colDerechaPersoLayout);
+        colDerechaPersoLayout.setHorizontalGroup(
+            colDerechaPersoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 297, Short.MAX_VALUE)
         );
-        datosPersonalesPanelLayout.setVerticalGroup(
-            datosPersonalesPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 85, Short.MAX_VALUE)
-        );
-
-        getContentPane().add(datosPersonalesPanel, java.awt.BorderLayout.CENTER);
-
-        datosPagoPanel.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14)))); // NOI18N
-
-        javax.swing.GroupLayout datosPagoPanelLayout = new javax.swing.GroupLayout(datosPagoPanel);
-        datosPagoPanel.setLayout(datosPagoPanelLayout);
-        datosPagoPanelLayout.setHorizontalGroup(
-            datosPagoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 595, Short.MAX_VALUE)
-        );
-        datosPagoPanelLayout.setVerticalGroup(
-            datosPagoPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 156, Short.MAX_VALUE)
+        colDerechaPersoLayout.setVerticalGroup(
+            colDerechaPersoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        getContentPane().add(datosPagoPanel, java.awt.BorderLayout.PAGE_START);
+        datosPerso.add(colDerechaPerso);
+
+        getContentPane().add(datosPerso, java.awt.BorderLayout.PAGE_START);
 
         zonaBotones.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         zonaBotones.setMaximumSize(new java.awt.Dimension(200, 200));
@@ -112,8 +109,10 @@ public class FormularioCliente extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCancelarEliminar;
     private javax.swing.JButton btnCrearGuardar;
-    private javax.swing.JPanel datosPagoPanel;
-    private javax.swing.JPanel datosPersonalesPanel;
+    private javax.swing.JPanel colDerechaPerso;
+    private javax.swing.JPanel colIzqPerso;
+    private javax.swing.JPanel datosPago;
+    private javax.swing.JPanel datosPerso;
     private javax.swing.JPanel zonaBotones;
     // End of variables declaration//GEN-END:variables
 }
