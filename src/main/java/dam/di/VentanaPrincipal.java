@@ -272,6 +272,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
+    // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -290,11 +291,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         salirSubMenu = new javax.swing.JMenuItem();
         clienteMenu = new javax.swing.JMenu();
         nuevoSubMenu = new javax.swing.JMenuItem();
-        editarClienteSubMenu = new javax.swing.JMenuItem();
+        detalleClienteSubMenu = new javax.swing.JMenuItem();
         ingresosMenu = new javax.swing.JMenu();
         planesSubMenu = new javax.swing.JMenuItem();
-        jMenuItem1 = new javax.swing.JMenuItem();
+        estadisticasSubMenu = new javax.swing.JMenuItem();
         ayudaMenu = new javax.swing.JMenu();
+        infoSubMenu = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("STEM - GYM - Ventana principal");
@@ -403,11 +405,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         nuevoSubMenu.addActionListener(this::nuevoSubMenuActionPerformed);
         clienteMenu.add(nuevoSubMenu);
 
-        editarClienteSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        editarClienteSubMenu.setText("Editar");
-        editarClienteSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
-        editarClienteSubMenu.setBorderPainted(false);
-        clienteMenu.add(editarClienteSubMenu);
+        detalleClienteSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        detalleClienteSubMenu.setText("Ver en detalle");
+        detalleClienteSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        detalleClienteSubMenu.setBorderPainted(false);
+        detalleClienteSubMenu.addActionListener(this::detalleClienteSubMenuActionPerformed);
+        clienteMenu.add(detalleClienteSubMenu);
 
         barraMenu.add(clienteMenu);
 
@@ -421,16 +424,23 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         planesSubMenu.addActionListener(this::planesSubMenuActionPerformed);
         ingresosMenu.add(planesSubMenu);
 
-        jMenuItem1.setText("Estadísticas");
-        jMenuItem1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
-        jMenuItem1.addActionListener(this::jMenuItem1ActionPerformed);
-        ingresosMenu.add(jMenuItem1);
+        estadisticasSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        estadisticasSubMenu.setText("Estadísticas");
+        estadisticasSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        estadisticasSubMenu.addActionListener(this::estadisticasSubMenuActionPerformed);
+        ingresosMenu.add(estadisticasSubMenu);
 
         barraMenu.add(ingresosMenu);
 
         ayudaMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
         ayudaMenu.setText("Ayuda");
         ayudaMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+
+        infoSubMenu.setText("Información del programa");
+        infoSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        infoSubMenu.addActionListener(this::infoSubMenuActionPerformed);
+        ayudaMenu.add(infoSubMenu);
+
         barraMenu.add(ayudaMenu);
 
         setJMenuBar(barraMenu);
@@ -438,24 +448,52 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void cerrarSesionSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cerrarSesionSubMenuActionPerformed
-         GestorSesion.cerrarSesion(this);
-    }//GEN-LAST:event_cerrarSesionSubMenuActionPerformed
+    private void infoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_infoSubMenuActionPerformed
+         JOptionPane.showMessageDialog(
+                this,
+                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
+                "PRÓXIMAMENTE",
+                JOptionPane.INFORMATION_MESSAGE);
+    }//GEN-LAST:event_infoSubMenuActionPerformed
 
-    private void salirSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salirSubMenuActionPerformed
-       GestorSesion.salirDelPrograma(this);
-    }//GEN-LAST:event_salirSubMenuActionPerformed
+    private void cerrarSesionSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_cerrarSesionSubMenuActionPerformed
+        GestorSesion.cerrarSesion(this);
+    }// GEN-LAST:event_cerrarSesionSubMenuActionPerformed
+
+    private void salirSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_salirSubMenuActionPerformed
+        GestorSesion.salirDelPrograma(this);
+    }// GEN-LAST:event_salirSubMenuActionPerformed
+
+    private void detalleClienteSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_detalleClienteSubMenuActionPerformed
+        JOptionPane.showMessageDialog(
+                this,
+                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
+                "PRÓXIMAMENTE",
+                JOptionPane.INFORMATION_MESSAGE);
+    }// GEN-LAST:event_detalleClienteSubMenuActionPerformed
 
     private void nuevoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_nuevoSubMenuActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(
+                this,
+                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
+                "PRÓXIMAMENTE",
+                JOptionPane.INFORMATION_MESSAGE);
     }// GEN-LAST:event_nuevoSubMenuActionPerformed
 
     private void planesSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_planesSubMenuActionPerformed
-        // TODO add your handling code here:
+        JOptionPane.showMessageDialog(
+                this,
+                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
+                "PRÓXIMAMENTE",
+                JOptionPane.INFORMATION_MESSAGE);
     }// GEN-LAST:event_planesSubMenuActionPerformed
 
-    private void jMenuItem1ActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jMenuItem1ActionPerformed
-        // TODO add your handling code here:
+    private void estadisticasSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jMenuItem1ActionPerformed
+         JOptionPane.showMessageDialog(
+                this,
+                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
+                "PRÓXIMAMENTE",
+                JOptionPane.INFORMATION_MESSAGE);
     }// GEN-LAST:event_jMenuItem1ActionPerformed
 
     private void tfbuscadorActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_tfbuscadorActionPerformed
@@ -508,9 +546,10 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JButton btnSalir;
     private javax.swing.JMenuItem cerrarSesionSubMenu;
     private javax.swing.JMenu clienteMenu;
-    private javax.swing.JMenuItem editarClienteSubMenu;
+    private javax.swing.JMenuItem detalleClienteSubMenu;
+    private javax.swing.JMenuItem estadisticasSubMenu;
+    private javax.swing.JMenuItem infoSubMenu;
     private javax.swing.JMenu ingresosMenu;
-    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JMenuItem nuevoSubMenu;
     private javax.swing.JMenuItem planesSubMenu;
