@@ -374,14 +374,17 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         barraMenu.setRequestFocusEnabled(false);
 
         programaMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
+        programaMenu.setMnemonic('A');
         programaMenu.setText("Programa");
         programaMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
+        cerrarSesionSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         cerrarSesionSubMenu.setText("Cerrar sesión");
         cerrarSesionSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         cerrarSesionSubMenu.addActionListener(this::cerrarSesionSubMenuActionPerformed);
         programaMenu.add(cerrarSesionSubMenu);
 
+        salirSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
         salirSubMenu.setText("Salir");
         salirSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         salirSubMenu.addActionListener(this::salirSubMenuActionPerformed);
