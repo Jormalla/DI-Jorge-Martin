@@ -16,6 +16,7 @@ import dam.di.config.Config;
 import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.exceptions.ArchivoCorruptoException;
+import dam.di.gestores.GestorSesion;
 import dam.di.gestores.GestorTrabajadores;
 
 /**
@@ -241,7 +242,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         // ===================== SALIR ====================
         private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnSalirActionPerformed
-                System.exit(0);
+                GestorSesion.salirDelPrograma(this);
         }// GEN-LAST:event_btnSalirActionPerformed
 
         /**

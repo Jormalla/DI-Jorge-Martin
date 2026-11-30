@@ -14,6 +14,7 @@ import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.entidades.Trabajador;
 import dam.di.exceptions.ArchivoCorruptoException;
+import dam.di.gestores.GestorSesion;
 import dam.di.gestores.GestorTrabajadores;
 
 /**
@@ -225,11 +226,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
 
     // ============= SALIR =============
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnSalirActionPerformed
-        int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de salir? no se creará el usuario",
-                "Confirmación", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        if (respuesta == JOptionPane.YES_OPTION) {
-            System.exit(0);
-        }
+        GestorSesion.salirDelPrograma(this);
     }// GEN-LAST:event_btnSalirActionPerformed
 
     /**

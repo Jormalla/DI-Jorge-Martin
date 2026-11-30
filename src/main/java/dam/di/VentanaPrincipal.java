@@ -22,6 +22,7 @@ import dam.di.entidades.Cliente;
 import dam.di.enums.Plan;
 import dam.di.exceptions.ArchivoCorruptoException;
 import dam.di.gestores.GestorClientes;
+import dam.di.gestores.GestorSesion;
 
 import java.awt.Color;
 import java.awt.Component;
@@ -435,11 +436,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void cerrarSesionSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cerrarSesionSubMenuActionPerformed
-        // TODO add your handling code here:
+         GestorSesion.cerrarSesion(this);
     }//GEN-LAST:event_cerrarSesionSubMenuActionPerformed
 
     private void salirSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_salirSubMenuActionPerformed
-        // TODO add your handling code here:
+       GestorSesion.salirDelPrograma(this);
     }//GEN-LAST:event_salirSubMenuActionPerformed
 
     private void nuevoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_nuevoSubMenuActionPerformed
@@ -460,22 +461,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     // =============== SALIR ================= //
     private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnSalirActionPerformed
-        int respuesta = JOptionPane.showConfirmDialog(this,
-                "¿Estás seguro de salir?",
-                Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        if (respuesta == JOptionPane.YES_OPTION) {
-            System.exit(0);
-        }
+        GestorSesion.salirDelPrograma(this);
     }// GEN-LAST:event_btnSalirActionPerformed
 
     // ============= CERRAR SESIÓN =============== //
     private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCerrarSesionActionPerformed
-        int respuesta = JOptionPane.showConfirmDialog(this, "Se cerrará la sesión\n¿Estás seguro?",
-                Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
-        if (respuesta == JOptionPane.YES_OPTION) {
-            new VentanaInicioSesion().setVisible(true);
-            dispose();
-        }
+        GestorSesion.cerrarSesion(this);
     }// GEN-LAST:event_btnCerrarSesionActionPerformed
 
     /**
