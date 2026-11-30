@@ -48,7 +48,6 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     public VentanaPrincipal() {
         initComponents();
         clienteMenu.requestFocusInWindow(); // quito el foco del buscador y lo pongo en el menu
-        // pone el placeholder al buscador
 
         // ======= DETECTA EL CLICK EN LA TABLA ======
         tablaClientes.addMouseListener(new java.awt.event.MouseAdapter() {
