@@ -273,7 +273,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         zonaTabla = new javax.swing.JPanel();
@@ -307,26 +308,26 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         tablaClientes.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         tablaClientes.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
         tablaClientes.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null, null, null, null}
-            },
-            new String [] {
-                "Nombre", "Apellidos", "DNI", "Plan", "Estado del pago", "Activo", "", ""
-            }
-        ) {
-            Class[] types = new Class [] {
-                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Boolean.class, java.lang.String.class
+                new Object[][] {
+                        { null, null, null, null, null, null, null, null }
+                },
+                new String[] {
+                        "Nombre", "Apellidos", "DNI", "Plan", "Estado del pago", "Activo", "", ""
+                }) {
+            Class[] types = new Class[] {
+                    java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.String.class,
+                    java.lang.String.class, java.lang.String.class, java.lang.Boolean.class, java.lang.String.class
             };
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
+            boolean[] canEdit = new boolean[] {
+                    false, false, false, false, false, false, false, false
             };
 
             public Class getColumnClass(int columnIndex) {
-                return types [columnIndex];
+                return types[columnIndex];
             }
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
+                return canEdit[columnIndex];
             }
         });
         tablaClientes.setRowHeight(30);
@@ -380,13 +381,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         programaMenu.setText("Programa");
         programaMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        cerrarSesionSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        cerrarSesionSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_A,
+                java.awt.event.InputEvent.CTRL_DOWN_MASK));
         cerrarSesionSubMenu.setText("Cerrar sesión");
         cerrarSesionSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         cerrarSesionSubMenu.addActionListener(this::cerrarSesionSubMenuActionPerformed);
         programaMenu.add(cerrarSesionSubMenu);
 
-        salirSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        salirSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q,
+                java.awt.event.InputEvent.CTRL_DOWN_MASK));
         salirSubMenu.setText("Salir");
         salirSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         salirSubMenu.addActionListener(this::salirSubMenuActionPerformed);
@@ -398,14 +401,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         clienteMenu.setText("Cliente");
         clienteMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        nuevoSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        nuevoSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N,
+                java.awt.event.InputEvent.CTRL_DOWN_MASK));
         nuevoSubMenu.setText("Nuevo");
         nuevoSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         nuevoSubMenu.setBorderPainted(false);
         nuevoSubMenu.addActionListener(this::nuevoSubMenuActionPerformed);
         clienteMenu.add(nuevoSubMenu);
 
-        detalleClienteSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        detalleClienteSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_D,
+                java.awt.event.InputEvent.CTRL_DOWN_MASK));
         detalleClienteSubMenu.setText("Ver en detalle");
         detalleClienteSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         detalleClienteSubMenu.setBorderPainted(false);
@@ -418,13 +423,15 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ingresosMenu.setText("Ingresos");
         ingresosMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        planesSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        planesSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_P,
+                java.awt.event.InputEvent.CTRL_DOWN_MASK));
         planesSubMenu.setText("Planes");
         planesSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         planesSubMenu.addActionListener(this::planesSubMenuActionPerformed);
         ingresosMenu.add(planesSubMenu);
 
-        estadisticasSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        estadisticasSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_E,
+                java.awt.event.InputEvent.CTRL_DOWN_MASK));
         estadisticasSubMenu.setText("Estadísticas");
         estadisticasSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         estadisticasSubMenu.addActionListener(this::estadisticasSubMenuActionPerformed);
@@ -436,7 +443,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ayudaMenu.setText("Ayuda");
         ayudaMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        infoSubMenu.setText("Información del programa");
+        infoSubMenu.setText("Acerca de ...");
         infoSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
         infoSubMenu.addActionListener(this::infoSubMenuActionPerformed);
         ayudaMenu.add(infoSubMenu);
@@ -448,13 +455,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void infoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_infoSubMenuActionPerformed
-         JOptionPane.showMessageDialog(
-                this,
-                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
-                "PRÓXIMAMENTE",
+    private void infoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_infoSubMenuActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "STEM-GYM\nVersión 0.2 (Hito 2)\n\n"
+                        + "Hecho por Jorge Martín Llaneli\n2.º DAM · Desarrollo de Interfaces",
+                "Acerca de STEM-GYM",
                 JOptionPane.INFORMATION_MESSAGE);
-    }//GEN-LAST:event_infoSubMenuActionPerformed
+    }// GEN-LAST:event_infoSubMenuActionPerformed
 
     private void cerrarSesionSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_cerrarSesionSubMenuActionPerformed
         GestorSesion.cerrarSesion(this);
@@ -489,7 +496,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// GEN-LAST:event_planesSubMenuActionPerformed
 
     private void estadisticasSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jMenuItem1ActionPerformed
-         JOptionPane.showMessageDialog(
+        JOptionPane.showMessageDialog(
                 this,
                 "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
                 "PRÓXIMAMENTE",
