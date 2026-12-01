@@ -26,9 +26,10 @@ public class Cliente {
     private String iban = null;
 
     // ========= CONSTRUCTOR ============ //
-    public Cliente(String nombre, String apellidos, String dni, Path rutaFoto, boolean activo, boolean pendiente, Plan plan, Pago pago) {
-        this.nombre = nombre;
-        this.apellidos = apellidos;
+    public Cliente(String nombre, String apellidos, String dni, Path rutaFoto, boolean activo, boolean pendiente,
+            Plan plan, Pago pago) throws ValorNoValidoException {
+        setNombre(nombre);
+        setApellidos(apellidos);
         this.dni = dni;
         this.rutaFoto = rutaFoto;
         this.activo = activo;
@@ -38,12 +39,21 @@ public class Cliente {
     }
 
     // ============ GETTERS & SETTERS ============= //
-    
+
     public String getNombre() {
         return nombre;
     }
 
-    public void setNombre(String nombre) {
+    /**
+     * Método para poner el nombre del cliente
+     * 
+     * @param nombre el nombre del cliente
+     * @throws ValorNoValidoException salta si no es un nombre posible o es null
+     */
+    public void setNombre(String nombre) throws ValorNoValidoException {
+        if (nombre == null || !nombre.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
+            throw new ValorNoValidoException("Error en cliente, campo nombre: No es un nombre posible");
+        }
         this.nombre = nombre;
     }
 
@@ -51,7 +61,17 @@ public class Cliente {
         return apellidos;
     }
 
-    public void setApellidos(String apellidos) {
+    /**
+     * Método para poner los apellidos del cliente
+     * 
+     * @param apellidos los apellidos del cliente
+     * @throws ValorNoValidoException se lanza si no es o son unos apellidos
+     *                                posibles o es null
+     */
+    public void setApellidos(String apellidos) throws ValorNoValidoException {
+        if (apellidos == null || !apellidos.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
+            throw new ValorNoValidoException("Error en cliente, campo apellidos: No es/son un apellido/s posible/s");
+        }
         this.apellidos = apellidos;
     }
 
@@ -75,9 +95,17 @@ public class Cliente {
         return estatura;
     }
 
-    public void setEstatura(int estatura) {
-        if (estatura < Config.MIN_ALTURA || estatura > Config.MAX_ALTURA) {
-            this.estatura = -1;
+    /**
+     * Método para asignar la estatura del cliente
+     * 
+     * @param estatura estatura del cliente
+     * @throws ValorNoValidoException se lanza si no tiene un valor válido y no
+     *                                tiene el valor -1
+     */
+    public void setEstatura(int estatura) throws ValorNoValidoException {
+        if (estatura != -1 && (estatura < Config.MIN_ALTURA || estatura > Config.MAX_ALTURA)) {
+            throw new ValorNoValidoException(
+                    "Error en cliente, campo altura: No tiene un valor posible. Si no se quiere asignar, dar valor -1");
         }
         this.estatura = estatura;
     }
@@ -130,5 +158,4 @@ public class Cliente {
         this.iban = iban;
     }
 
-    
 }

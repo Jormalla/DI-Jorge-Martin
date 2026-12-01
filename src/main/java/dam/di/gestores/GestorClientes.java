@@ -17,6 +17,7 @@ import dam.di.entidades.Cliente;
 import dam.di.enums.Pago;
 import dam.di.enums.Plan;
 import dam.di.exceptions.ArchivoCorruptoException;
+import dam.di.exceptions.ValorNoValidoException;
 
 /**
  * 
@@ -117,8 +118,10 @@ public class GestorClientes {
      *                                  escritua o ejecución
      * @throws ArchivoCorruptoException En caso de que el csv no contenga los
      *                                  parámetros pedidos
+     * @throws ValorNoValidoException   si algún campo del cliente, al crearlo es
+     *                                  erróneo
      */
-    public List<Cliente> cargarClientes() throws IOException, ArchivoCorruptoException {
+    public List<Cliente> cargarClientes() throws IOException, ArchivoCorruptoException, ValorNoValidoException {
         List<Cliente> clientes = new ArrayList<>();
         Path archivo = Config.RUTA_BBDD_CLIENTES;
 

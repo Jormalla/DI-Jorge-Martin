@@ -21,6 +21,7 @@ import dam.di.disenios.Componentes;
 import dam.di.entidades.Cliente;
 import dam.di.enums.Plan;
 import dam.di.exceptions.ArchivoCorruptoException;
+import dam.di.exceptions.ValorNoValidoException;
 import dam.di.gestores.GestorClientes;
 import dam.di.gestores.GestorSesion;
 
@@ -116,7 +117,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             System.err.println(e.getMessage());
             System.exit(0);
             // ERROR - EL ARCHIVO ESTÁ CORRUPTO
-        } catch (ArchivoCorruptoException ex) {
+        } catch (ArchivoCorruptoException | ValorNoValidoException ex) {
             JOptionPane.showMessageDialog(this, Config.MSG_CLIENTES_CORRUPTO,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
             System.err.println(ex.getMessage());

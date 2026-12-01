@@ -31,6 +31,7 @@ public class Config {
     public static final String MSG_CLIENTES_TOTALES = "CLIENTES TOTALES: ";
     public static final int MAX_ALTURA = 280;
     public static final int MIN_ALTURA = 53;
+    public static final String PATRON_NOMBRE_APELLIDOS = "^[\\p{L}]+(?:[ '-][\\p{L}]+)*$";
 
     // ============ MENSAJES ALERTAS =========== //
     public static final String MSG_TITULO_ERROR = "ERROR";
