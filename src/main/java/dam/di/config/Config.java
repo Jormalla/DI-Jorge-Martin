@@ -29,6 +29,8 @@ public class Config {
     public static final int NUM_COLUMNAS_CLIENTES = CABECERA_CLIENTES.trim().split(";").length;
     public static final String PLACEHOLDER_BUSCADOR_CLIENTES = "Buscar cliente ...";
     public static final String MSG_CLIENTES_TOTALES = "CLIENTES TOTALES: ";
+    public static final int MAX_ALTURA = 280;
+    public static final int MIN_ALTURA = 53;
 
     // ============ MENSAJES ALERTAS =========== //
     public static final String MSG_TITULO_ERROR = "ERROR";

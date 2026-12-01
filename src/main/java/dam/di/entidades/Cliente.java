@@ -2,8 +2,10 @@ package dam.di.entidades;
 
 import java.nio.file.Path;
 
+import dam.di.config.Config;
 import dam.di.enums.Pago;
 import dam.di.enums.Plan;
+import dam.di.exceptions.ValorNoValidoException;
 
 /**
  * 
@@ -74,6 +76,9 @@ public class Cliente {
     }
 
     public void setEstatura(int estatura) {
+        if (estatura < Config.MIN_ALTURA || estatura > Config.MAX_ALTURA) {
+            this.estatura = -1;
+        }
         this.estatura = estatura;
     }
 
