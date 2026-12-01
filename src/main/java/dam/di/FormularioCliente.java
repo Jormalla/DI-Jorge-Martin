@@ -38,10 +38,15 @@ public class FormularioCliente extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         datosPago = new javax.swing.JPanel();
+        datosPagoObligatorios = new javax.swing.JPanel();
+        lbPlan = new javax.swing.JLabel();
+        comboPlanes = new javax.swing.JComboBox<>();
+        lbPago = new javax.swing.JLabel();
+        panelIban = new javax.swing.JPanel();
         datosPerso = new javax.swing.JPanel();
         colIzqPerso = new javax.swing.JPanel();
         lbNombre = new javax.swing.JLabel();
@@ -75,19 +80,28 @@ public class FormularioCliente extends javax.swing.JFrame {
         setResizable(false);
         getContentPane().setLayout(new java.awt.BorderLayout(0, 20));
 
-        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30),
-                javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago",
-                        javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
-                        javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
+        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPago.setLayout(new java.awt.GridLayout(1, 2));
+
+        datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1));
+
+        lbPlan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbPlan.setText("Plan:*");
+        datosPagoObligatorios.add(lbPlan);
+
+        comboPlanes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        datosPagoObligatorios.add(comboPlanes);
+
+        lbPago.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbPago.setText("Pago:*");
+        datosPagoObligatorios.add(lbPago);
+
+        datosPago.add(datosPagoObligatorios);
+        datosPago.add(panelIban);
+
         getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
 
-        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30),
-                javax.swing.BorderFactory.createTitledBorder(null, "Datos personales",
-                        javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
-                        javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
+        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPerso.setLayout(new java.awt.GridLayout(1, 2));
 
         colIzqPerso.setLayout(new java.awt.GridLayout(5, 2, 0, 5));
@@ -246,7 +260,9 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JCheckBox chActivo;
     private javax.swing.JPanel colDerechaPerso;
     private javax.swing.JPanel colIzqPerso;
+    private javax.swing.JComboBox<String> comboPlanes;
     private javax.swing.JPanel datosPago;
+    private javax.swing.JPanel datosPagoObligatorios;
     private javax.swing.JPanel datosPerso;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -257,8 +273,11 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JLabel lbEstatura;
     private javax.swing.JLabel lbFoto;
     private javax.swing.JLabel lbNombre;
+    private javax.swing.JLabel lbPago;
     private javax.swing.JLabel lbPendiente;
+    private javax.swing.JLabel lbPlan;
     private javax.swing.JPanel panelActivoPendient;
+    private javax.swing.JPanel panelIban;
     private javax.swing.JPanel panelImagen;
     private javax.swing.JTextField tfApellidos;
     private javax.swing.JTextField tfDni;
