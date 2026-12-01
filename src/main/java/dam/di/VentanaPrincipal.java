@@ -480,11 +480,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// GEN-LAST:event_detalleClienteSubMenuActionPerformed
 
     private void nuevoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_nuevoSubMenuActionPerformed
-        JOptionPane.showMessageDialog(
-                this,
-                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
-                "PRÓXIMAMENTE",
-                JOptionPane.INFORMATION_MESSAGE);
+        new FormularioCliente().setVisible(true);
     }// GEN-LAST:event_nuevoSubMenuActionPerformed
 
     private void planesSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_planesSubMenuActionPerformed
