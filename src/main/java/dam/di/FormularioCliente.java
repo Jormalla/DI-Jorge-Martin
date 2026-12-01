@@ -8,6 +8,7 @@ import javax.swing.JOptionPane;
 
 import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
+import dam.di.enums.Plan;
 
 /**
  *
@@ -89,7 +90,8 @@ public class FormularioCliente extends javax.swing.JFrame {
         lbPlan.setText("Plan:*");
         datosPagoObligatorios.add(lbPlan);
 
-        comboPlanes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        comboPlanes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Diario", "Semanal", "Mensual" }));
+        comboPlanes.addActionListener(this::comboPlanesActionPerformed);
         datosPagoObligatorios.add(comboPlanes);
 
         lbPago.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -199,6 +201,10 @@ public class FormularioCliente extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void comboPlanesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPlanesActionPerformed
+        
+    }//GEN-LAST:event_comboPlanesActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de cancelar? no se creará el cliente",
