@@ -2,6 +2,9 @@ package dam.di.disenios;
 
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.border.Border;
+import javax.swing.border.CompoundBorder;
+import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 
 import java.awt.Color;
@@ -10,10 +13,15 @@ import java.awt.Container;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 
+import javax.swing.AbstractButton;
+import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import javax.swing.JRadioButton;
 import javax.swing.JTable;
 
 /**
@@ -115,7 +123,14 @@ public class Componentes {
                 componente.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
                 componente.setForeground(Color.decode(ColorDisenio.BLANCO));
 
-                // Aplica el tema oscuro metálico a la barra de menú
+                // Aplica el tema a los checkbox y radio buttons
+            } else if (componente instanceof JCheckBox || componente instanceof JRadioButton) {
+                AbstractButton check = (AbstractButton) componente;
+                check.setOpaque(false);
+                check.setForeground(Color.decode(ColorDisenio.BLANCO));
+                check.setFocusPainted(false);
+
+                // Aplica el tema oscuro a la barra de menú
             } else if (componente instanceof javax.swing.JMenuBar) {
                 javax.swing.JMenuBar barra = (javax.swing.JMenuBar) componente;
                 barra.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
@@ -168,6 +183,28 @@ public class Componentes {
                     tabla.getTableHeader().setBackground(Color.decode(ColorDisenio.GRIS));
                     tabla.getTableHeader().setForeground(Color.decode(ColorDisenio.BLANCO));
                 }
+            }
+
+            // Aplica el tema al borde con título (TitledBorder).
+            if (componente instanceof JComponent) {
+                Border borde = ((JComponent) componente).getBorder();
+
+                // Si el borde es compuesto, se revisan sus dos partes (exterior e interior)
+                Border[] tipoDeBorder = { borde, null, null };
+                if (borde instanceof CompoundBorder) {
+                    tipoDeBorder[1] = ((CompoundBorder) borde).getOutsideBorder();
+                    tipoDeBorder[2] = ((CompoundBorder) borde).getInsideBorder();
+                }
+
+                for (Border tipo : tipoDeBorder) {
+                    if (tipo instanceof TitledBorder) {
+                        TitledBorder titulo = (TitledBorder) tipo;
+                        titulo.setTitleColor(Color.decode(ColorDisenio.BLANCO)); // color del texto del título
+                        titulo.setBorder(BorderFactory.createLineBorder(Color.decode(ColorDisenio.GRIS))); // línea del
+                                                                                                           // marco
+                    }
+                }
+                componente.repaint();
             }
 
             // Si el componente actual tiene otros elementos dentro, se llama de nuevo al
