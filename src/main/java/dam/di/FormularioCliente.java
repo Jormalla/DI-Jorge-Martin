@@ -31,6 +31,16 @@ public class FormularioCliente extends javax.swing.JFrame {
         datosPago = new javax.swing.JPanel();
         datosPerso = new javax.swing.JPanel();
         colIzqPerso = new javax.swing.JPanel();
+        lbNombre = new javax.swing.JLabel();
+        tfNombre = new javax.swing.JTextField();
+        lbApellidos = new javax.swing.JLabel();
+        tfApellidos = new javax.swing.JTextField();
+        lbDNI = new javax.swing.JLabel();
+        tfDni = new javax.swing.JTextField();
+        lbDomicilio = new javax.swing.JLabel();
+        tfDomicilio = new javax.swing.JTextField();
+        lbEstatura = new javax.swing.JLabel();
+        tfEstatura = new javax.swing.JTextField();
         colDerechaPerso = new javax.swing.JPanel();
         zonaBotones = new javax.swing.JPanel();
         btnCancelarEliminar = new javax.swing.JButton();
@@ -40,27 +50,53 @@ public class FormularioCliente extends javax.swing.JFrame {
         setTitle("STEM-GYM formulario cliente");
         getContentPane().setLayout(new java.awt.BorderLayout(0, 20));
 
-        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14)))); // NOI18N
+        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPago.setLayout(new java.awt.GridLayout(1, 2));
         getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
 
-        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 14)))); // NOI18N
+        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPerso.setLayout(new java.awt.GridLayout(1, 2));
 
-        colIzqPerso.setLayout(new java.awt.GridLayout(5, 2));
+        colIzqPerso.setLayout(new java.awt.GridLayout(5, 2, 0, 5));
+
+        lbNombre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbNombre.setText("Nombre:*");
+        colIzqPerso.add(lbNombre);
+
+        tfNombre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        colIzqPerso.add(tfNombre);
+
+        lbApellidos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbApellidos.setText("Apellidos:*");
+        colIzqPerso.add(lbApellidos);
+
+        tfApellidos.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        colIzqPerso.add(tfApellidos);
+
+        lbDNI.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbDNI.setText("DNI:*");
+        colIzqPerso.add(lbDNI);
+
+        tfDni.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        colIzqPerso.add(tfDni);
+
+        lbDomicilio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbDomicilio.setText("Domicilio:");
+        colIzqPerso.add(lbDomicilio);
+
+        tfDomicilio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        colIzqPerso.add(tfDomicilio);
+
+        lbEstatura.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbEstatura.setText("Estatura (cm):");
+        colIzqPerso.add(lbEstatura);
+
+        tfEstatura.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        colIzqPerso.add(tfEstatura);
+
         datosPerso.add(colIzqPerso);
 
-        javax.swing.GroupLayout colDerechaPersoLayout = new javax.swing.GroupLayout(colDerechaPerso);
-        colDerechaPerso.setLayout(colDerechaPersoLayout);
-        colDerechaPersoLayout.setHorizontalGroup(
-            colDerechaPersoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 297, Short.MAX_VALUE)
-        );
-        colDerechaPersoLayout.setVerticalGroup(
-            colDerechaPersoLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
-
+        colDerechaPerso.setLayout(new java.awt.GridLayout(5, 2, 0, 5));
         datosPerso.add(colDerechaPerso);
 
         getContentPane().add(datosPerso, java.awt.BorderLayout.PAGE_START);
@@ -113,6 +149,16 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JPanel colIzqPerso;
     private javax.swing.JPanel datosPago;
     private javax.swing.JPanel datosPerso;
+    private javax.swing.JLabel lbApellidos;
+    private javax.swing.JLabel lbDNI;
+    private javax.swing.JLabel lbDomicilio;
+    private javax.swing.JLabel lbEstatura;
+    private javax.swing.JLabel lbNombre;
+    private javax.swing.JTextField tfApellidos;
+    private javax.swing.JTextField tfDni;
+    private javax.swing.JTextField tfDomicilio;
+    private javax.swing.JTextField tfEstatura;
+    private javax.swing.JTextField tfNombre;
     private javax.swing.JPanel zonaBotones;
     // End of variables declaration//GEN-END:variables
 }
