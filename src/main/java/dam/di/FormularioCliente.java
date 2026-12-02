@@ -46,7 +46,10 @@ public class FormularioCliente extends javax.swing.JFrame {
         datosPago = new javax.swing.JPanel();
         datosPagoObligatorios = new javax.swing.JPanel();
         lbPlan = new javax.swing.JLabel();
+        panelCombo = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
         comboPlanes = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
         lbPago = new javax.swing.JLabel();
         panelEleccionPago = new javax.swing.JPanel();
         rbEfectivo = new javax.swing.JRadioButton();
@@ -89,15 +92,23 @@ public class FormularioCliente extends javax.swing.JFrame {
         datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPago.setLayout(new java.awt.GridLayout(1, 2));
 
-        datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1, 0, 20));
+        datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1));
 
         lbPlan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbPlan.setText("Plan:*");
         datosPagoObligatorios.add(lbPlan);
 
+        panelCombo.setLayout(new java.awt.GridLayout(3, 0));
+        panelCombo.add(jLabel3);
+
         comboPlanes.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Diario", "Semanal", "Mensual" }));
         comboPlanes.addActionListener(this::comboPlanesActionPerformed);
-        datosPagoObligatorios.add(comboPlanes);
+        panelCombo.add(comboPlanes);
+        comboPlanes.getAccessibleContext().setAccessibleName("");
+
+        panelCombo.add(jLabel4);
+
+        datosPagoObligatorios.add(panelCombo);
 
         lbPago.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbPago.setText("Pago:*");
@@ -294,6 +305,8 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JPanel datosPerso;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel lbActivo;
     private javax.swing.JLabel lbApellidos;
     private javax.swing.JLabel lbDNI;
@@ -305,6 +318,7 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JLabel lbPendiente;
     private javax.swing.JLabel lbPlan;
     private javax.swing.JPanel panelActivoPendient;
+    private javax.swing.JPanel panelCombo;
     private javax.swing.JPanel panelEleccionPago;
     private javax.swing.JPanel panelIban;
     private javax.swing.JPanel panelImagen;
