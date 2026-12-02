@@ -118,14 +118,17 @@ public class FormularioCliente extends javax.swing.JFrame {
 
         botonesPago.add(rbEfectivo);
         rbEfectivo.setText("Efectivo");
+        rbEfectivo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         panelEleccionPago.add(rbEfectivo);
 
         botonesPago.add(rbTarjeta);
         rbTarjeta.setText("Tarjeta");
+        rbTarjeta.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         panelEleccionPago.add(rbTarjeta);
 
         botonesPago.add(rbCuenta);
         rbCuenta.setText("Cuenta");
+        rbCuenta.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         panelEleccionPago.add(rbCuenta);
 
         datosPagoObligatorios.add(panelEleccionPago);
