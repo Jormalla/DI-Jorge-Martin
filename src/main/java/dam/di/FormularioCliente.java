@@ -180,7 +180,7 @@ public class FormularioCliente extends javax.swing.JFrame {
 
         datosPerso.add(colIzqPerso);
 
-        colDerechaPerso.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 100, 1, 1));
+        colDerechaPerso.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 80, 1, 1));
         colDerechaPerso.setLayout(new java.awt.GridLayout(2, 1));
 
         panelImagen.setLayout(new java.awt.GridLayout(1, 0));
