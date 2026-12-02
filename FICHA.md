@@ -24,7 +24,6 @@ Al menos 7. Como mínimo: 2 de texto · 1 número entero · 1 número decimal ·
 | 12 | Plan | lista | lista desplegable | diario / semanal / mensual |
 | 13 | Pago | opción | selector de forma de pago | Efectivo / Tarjeta / Cuenta |
 | 14 | IBAN | texto | campo de texto | ES8300829956950656623405 |
-| 15 | Jefe (trabajador) | sí/no | casilla | Sí / No |
 
 Tipos de dato: `texto`, `entero`, `decimal`, `lista`, `opción`, `sí/no`.
 Componentes: `campo de texto`, `selector numérico`, `lista desplegable`, `botones de opción`, `casilla`.
@@ -38,7 +37,6 @@ Componentes: `campo de texto`, `selector numérico`, `lista desplegable`, `boton
 | Número decimal | `double` | `cuota` |
 | Una opción de una lista · una opción entre 2 o 3 | `enum` (`Plan`, `Pago`) | `plan`, `pago` |
 | Sí / no | `boolean` | `activo`, `pendiente`, `jefe` |
-| Fecha (si tienes) | `String` por ahora | — |
 | Ruta de archivo | `Path` | `rutaFoto` |
 
 ## Clases de la aplicación
