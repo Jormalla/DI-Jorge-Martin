@@ -42,11 +42,16 @@ public class FormularioCliente extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        botonesPago = new javax.swing.ButtonGroup();
         datosPago = new javax.swing.JPanel();
         datosPagoObligatorios = new javax.swing.JPanel();
         lbPlan = new javax.swing.JLabel();
         comboPlanes = new javax.swing.JComboBox<>();
         lbPago = new javax.swing.JLabel();
+        panelEleccionPago = new javax.swing.JPanel();
+        rbEfectivo = new javax.swing.JRadioButton();
+        rbTarjeta = new javax.swing.JRadioButton();
+        rbCuenta = new javax.swing.JRadioButton();
         panelIban = new javax.swing.JPanel();
         datosPerso = new javax.swing.JPanel();
         colIzqPerso = new javax.swing.JPanel();
@@ -84,7 +89,7 @@ public class FormularioCliente extends javax.swing.JFrame {
         datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPago.setLayout(new java.awt.GridLayout(1, 2));
 
-        datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1));
+        datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1, 0, 20));
 
         lbPlan.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbPlan.setText("Plan:*");
@@ -97,6 +102,22 @@ public class FormularioCliente extends javax.swing.JFrame {
         lbPago.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         lbPago.setText("Pago:*");
         datosPagoObligatorios.add(lbPago);
+
+        panelEleccionPago.setLayout(new java.awt.GridLayout(3, 0));
+
+        botonesPago.add(rbEfectivo);
+        rbEfectivo.setText("Efectivo");
+        panelEleccionPago.add(rbEfectivo);
+
+        botonesPago.add(rbTarjeta);
+        rbTarjeta.setText("Tarjeta");
+        panelEleccionPago.add(rbTarjeta);
+
+        botonesPago.add(rbCuenta);
+        rbCuenta.setText("Cuenta");
+        panelEleccionPago.add(rbCuenta);
+
+        datosPagoObligatorios.add(panelEleccionPago);
 
         datosPago.add(datosPagoObligatorios);
         datosPago.add(panelIban);
@@ -259,6 +280,7 @@ public class FormularioCliente extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.ButtonGroup botonesPago;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCrearGuardar;
     private javax.swing.JButton btnSubirImagen;
@@ -283,8 +305,12 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JLabel lbPendiente;
     private javax.swing.JLabel lbPlan;
     private javax.swing.JPanel panelActivoPendient;
+    private javax.swing.JPanel panelEleccionPago;
     private javax.swing.JPanel panelIban;
     private javax.swing.JPanel panelImagen;
+    private javax.swing.JRadioButton rbCuenta;
+    private javax.swing.JRadioButton rbEfectivo;
+    private javax.swing.JRadioButton rbTarjeta;
     private javax.swing.JTextField tfApellidos;
     private javax.swing.JTextField tfDni;
     private javax.swing.JTextField tfDomicilio;
