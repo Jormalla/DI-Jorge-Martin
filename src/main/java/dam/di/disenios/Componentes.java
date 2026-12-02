@@ -15,10 +15,13 @@ import java.awt.event.FocusEvent;
 
 import javax.swing.AbstractButton;
 import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JRadioButton;
@@ -129,6 +132,39 @@ public class Componentes {
                 check.setOpaque(false);
                 check.setForeground(Color.decode(ColorDisenio.BLANCO));
                 check.setFocusPainted(false);
+
+                // Aplica el tema a los radio buttons
+            } else if (componente instanceof JRadioButton) {
+                JRadioButton radio = (JRadioButton) componente;
+                radio.setOpaque(false);
+                radio.setContentAreaFilled(false);
+                radio.setForeground(Color.decode(ColorDisenio.BLANCO));
+                radio.setFocusPainted(false);
+
+                // Aplica el tema al comboBox
+            } else if (componente instanceof JComboBox) {
+                JComboBox<?> combo = (JComboBox<?>) componente;
+                combo.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
+                combo.setForeground(Color.decode(ColorDisenio.BLANCO));
+
+                // Para la lista desplegable (fondo, texto y selección)
+                combo.setRenderer(new DefaultListCellRenderer() {
+                    @Override
+                    public Component getListCellRendererComponent(JList<?> lista, Object valor,
+                            int indice, boolean isSeleccionado, boolean tieneFocus) {
+                        super.getListCellRendererComponent(lista, valor, indice, isSeleccionado, tieneFocus);
+
+                        if (isSeleccionado) {
+                            setBackground(Color.decode(ColorDisenio.AZUL_SELECCION));
+                            setForeground(Color.decode(ColorDisenio.BLANCO));
+                        } else {
+                            setBackground(Color.decode(ColorDisenio.GRIS_COMO_BOX));
+                            setForeground(Color.decode(ColorDisenio.NEGRO));
+                        }
+                        
+                        return this;
+                    }
+                });
 
                 // Aplica el tema oscuro a la barra de menú
             } else if (componente instanceof javax.swing.JMenuBar) {

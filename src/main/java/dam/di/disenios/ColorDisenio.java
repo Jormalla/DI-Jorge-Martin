@@ -6,6 +6,7 @@ package dam.di.disenios;
  */
 public class ColorDisenio {
     public static final String GRIS_BASE = "#424242";
+    public static final String GRIS_COMO_BOX = "#ebe8e8";
     public static final String GRIS_LABELS = "#cfcfcf";
     public static final String GRIS_TEXTFIELD = "#5a5858";
     public static final String GRIS_TEXTO_PLACEHOLDER = "#9e9d9d";
