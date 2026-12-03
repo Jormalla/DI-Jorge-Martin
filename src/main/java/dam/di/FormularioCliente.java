@@ -56,6 +56,8 @@ public class FormularioCliente extends javax.swing.JFrame {
         rbTarjeta = new javax.swing.JRadioButton();
         rbCuenta = new javax.swing.JRadioButton();
         panelIban = new javax.swing.JPanel();
+        lbIban = new javax.swing.JLabel();
+        tfIban = new javax.swing.JTextField();
         datosPerso = new javax.swing.JPanel();
         colIzqPerso = new javax.swing.JPanel();
         lbNombre = new javax.swing.JLabel();
@@ -134,6 +136,18 @@ public class FormularioCliente extends javax.swing.JFrame {
         datosPagoObligatorios.add(panelEleccionPago);
 
         datosPago.add(datosPagoObligatorios);
+
+        panelIban.setBorder(javax.swing.BorderFactory.createEmptyBorder(85, 30, 85, 30));
+        panelIban.setLayout(new java.awt.GridLayout(2, 0));
+
+        lbIban.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lbIban.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lbIban.setText("IBAN:*");
+        panelIban.add(lbIban);
+
+        tfIban.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        panelIban.add(tfIban);
+
         datosPago.add(panelIban);
 
         getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
@@ -316,6 +330,7 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JLabel lbDomicilio;
     private javax.swing.JLabel lbEstatura;
     private javax.swing.JLabel lbFoto;
+    private javax.swing.JLabel lbIban;
     private javax.swing.JLabel lbNombre;
     private javax.swing.JLabel lbPago;
     private javax.swing.JLabel lbPendiente;
@@ -332,6 +347,7 @@ public class FormularioCliente extends javax.swing.JFrame {
     private javax.swing.JTextField tfDni;
     private javax.swing.JTextField tfDomicilio;
     private javax.swing.JTextField tfEstatura;
+    private javax.swing.JTextField tfIban;
     private javax.swing.JTextField tfNombre;
     private javax.swing.JPanel zonaBotonImagen;
     private javax.swing.JPanel zonaBotones;
