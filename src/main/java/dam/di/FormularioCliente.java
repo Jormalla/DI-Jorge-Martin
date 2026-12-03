@@ -88,7 +88,7 @@ public class FormularioCliente extends javax.swing.JDialog {
         btnCancelar = new javax.swing.JButton();
         btnCrearGuardar = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("STEM-GYM formulario cliente");
         setPreferredSize(new java.awt.Dimension(650, 534));
         setResizable(false);
