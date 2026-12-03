@@ -299,30 +299,42 @@ public class FormularioCliente extends javax.swing.JDialog {
 
     private void btnCrearGuardarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCrearGuardarActionPerformed
         try {
-            // ==== NOMBRE ====
+            // ============ NOMBRE =============
             String nombre = tfNombre.getText();
+            if (nombre.isEmpty()) {
+                throw new ValorNoValidoException(
+                        "El campo nombre no debe estar vacío");
+            }
             // No sigue el patrón
             if (!nombre.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
                 throw new ValorNoValidoException(
-                        "Formulario cliente: El campo nombre no sigue el patrón de nombre posible");
+                        "El campo nombre no sigue el patrón de nombre posible");
             }
-            // ==== APELLIDOS ====
+            // ============= APELLIDOS =============
             String apellidos = tfApellidos.getText();
+            if (apellidos.isEmpty()) {
+                throw new ValorNoValidoException(
+                        "El campo apellidos no debe estar vacío");
+            }
             // No sigue el patrón
             if (!apellidos.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
                 throw new ValorNoValidoException(
-                        "Formulario cliente: El campo apellidos no sigue el patrón de nombre posible");
+                        "El campo apellidos no sigue el patrón de nombre posible");
             }
 
             // ==== DNI ====
             String dni = tfDni.getText();
+            if (dni.isEmpty()) {
+                throw new ValorNoValidoException(
+                        "El campo apellidos no debe estar vacío");
+            }
             if (!gestor.validarDni(dni)) {
-                throw new ValorNoValidoException("Formulario cliente: El campo dni no sigue el patrón de dni");
+                throw new ValorNoValidoException("El campo dni no sigue el patrón de dni");
             }
 
             // ====== IMAGEN ======
             if (imagenSeleccionada == null) {
-                throw new ValorNoValidoException("Formulario cliente: Es necesario subir una imagen");
+                throw new ValorNoValidoException("Es necesario subir una imagen");
             }
 
             // ======= DOMICILIO =========
@@ -331,10 +343,15 @@ public class FormularioCliente extends javax.swing.JDialog {
             // ====== Estatura ======
             int estatura;
             if (!tfEstatura.getText().isEmpty()) {
-                estatura = Integer.parseInt(tfEstatura.getText());
-            } else {
-                estatura = -1;
-            }
+                try {
+                    estatura = Integer.parseInt(tfEstatura.getText());
+                    if (estatura < Config.MIN_ALTURA || estatura > Config.MAX_ALTURA) {
+                        throw new ValorNoValidoException("El campo estatura debe ser un número entre " + Config.MIN_ALTURA + " y " + Config.MAX_ALTURA);
+                    }
+                } catch (NumberFormatException errorNumero) {
+                    throw new ValorNoValidoException("El campo estatura debe ser un número");
+                }
+            } 
 
             // ====== CheckBox ACTIVO - PENDIENTE =====
             boolean activo = chActivo.isSelected();
@@ -353,11 +370,20 @@ public class FormularioCliente extends javax.swing.JDialog {
             } else if (rbCuenta.isSelected()) {
                 pago = Pago.CUENTA;
             } else {
-                throw new ValorNoValidoException("Formulario cliente: Es necesario seleccionar un tipo de pago");
+                throw new ValorNoValidoException("Es necesario seleccionar un tipo de pago");
+            }
+
+            // ======== IBAN =========== //
+            if (rbCuenta.isSelected()) {
+                String iban = tfIban.getText().trim();
+                // Comprueba que el iban sea el correcto
+                if (iban.isEmpty() || !gestor.validarIban(iban)) {
+                    throw new ValorNoValidoException("Es necesario un iban válido en el tipo de pago CUENTA");
+                }
             }
 
             // ======= GUARDA LA IMAGEN DEL CLIENTE =========
-            Path carpeta = java.nio.file.Paths.get("imagenes", "clientes"); // RUTA
+            Path carpeta = Config.RUTA_FOTOS_CLIENTES; // RUTA
             Files.createDirectories(carpeta);
 
             String nombreArchivo = imagenSeleccionada.getName();
