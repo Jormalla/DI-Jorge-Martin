@@ -6,9 +6,12 @@ package dam.di;
 
 import javax.swing.JOptionPane;
 
+import dam.di.config.Config;
 import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.enums.Plan;
+import dam.di.exceptions.ValorNoValidoException;
+import dam.di.gestores.GestorClientes;
 
 /**
  *
@@ -18,6 +21,7 @@ public class FormularioCliente extends javax.swing.JDialog {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger
             .getLogger(FormularioCliente.class.getName());
+    GestorClientes gestor = new GestorClientes();
 
     /**
      * Creates new form FormularioCliente
@@ -276,7 +280,37 @@ public class FormularioCliente extends javax.swing.JDialog {
     }//GEN-LAST:event_rbEfectivoActionPerformed
 
     private void btnCrearGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearGuardarActionPerformed
-        // TODO add your handling code here:
+        try {
+            // ==== NOMBRE ====
+            String nombre = tfNombre.getText();
+            // No sigue el patrón
+            if (!nombre.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
+                throw new ValorNoValidoException("Formulario cliente: El campo nombre no sigue el patrón de nombre posible");
+            }
+            // ==== APELLIDOS ====
+            String apellidos = tfApellidos.getText();
+            // No sigue el patrón
+            if (!apellidos.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
+                throw new ValorNoValidoException("Formulario cliente: El campo apellidos no sigue el patrón de nombre posible");
+            }
+
+            // ==== DNI ====
+            String dni = tfDni.getText();
+            if (!gestor.validarDni(dni)) {
+                 throw new ValorNoValidoException("Formulario cliente: El campo dni no sigue el patrón de dni");
+            }
+            String domicilio = tfDomicilio.getText();
+            int estatura;
+            // ====== Estatura ======
+            if (!tfEstatura.getText().isEmpty()) {
+                estatura = Integer.parseInt(tfEstatura.getText());
+            } else {
+                estatura = -1;
+            }
+
+        } catch (ValorNoValidoException e) {
+            System.err.println(e.getMessage());
+        }
     }//GEN-LAST:event_btnCrearGuardarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
