@@ -251,6 +251,7 @@ public class FormularioCliente extends javax.swing.JDialog {
         zonaBotones.add(btnCancelar);
 
         btnCrearGuardar.setText("Crear");
+        btnCrearGuardar.addActionListener(this::btnCrearGuardarActionPerformed);
         zonaBotones.add(btnCrearGuardar);
 
         getContentPane().add(zonaBotones, java.awt.BorderLayout.PAGE_END);
@@ -273,6 +274,10 @@ public class FormularioCliente extends javax.swing.JDialog {
     private void rbEfectivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbEfectivoActionPerformed
         panelIban.setVisible(false);
     }//GEN-LAST:event_rbEfectivoActionPerformed
+
+    private void btnCrearGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearGuardarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCrearGuardarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de cancelar? no se creará el cliente",
