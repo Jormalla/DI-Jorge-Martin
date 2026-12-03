@@ -28,6 +28,7 @@ public class FormularioCliente extends javax.swing.JFrame {
         Componentes.aplicarTema(this);
         btnCancelar.setBackground(java.awt.Color.decode(ColorDisenio.GRIS));
         btnCancelar.setForeground(java.awt.Color.decode(ColorDisenio.BLANCO));
+        panelIban.setVisible(false);
     }
 
     /**
