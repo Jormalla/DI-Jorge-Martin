@@ -122,16 +122,19 @@ public class FormularioCliente extends javax.swing.JFrame {
         botonesPago.add(rbEfectivo);
         rbEfectivo.setText("Efectivo");
         rbEfectivo.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        rbEfectivo.addActionListener(this::rbEfectivoActionPerformed);
         panelEleccionPago.add(rbEfectivo);
 
         botonesPago.add(rbTarjeta);
         rbTarjeta.setText("Tarjeta");
         rbTarjeta.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        rbTarjeta.addActionListener(this::rbTarjetaActionPerformed);
         panelEleccionPago.add(rbTarjeta);
 
         botonesPago.add(rbCuenta);
         rbCuenta.setText("Cuenta");
         rbCuenta.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        rbCuenta.addActionListener(this::rbCuentaActionPerformed);
         panelEleccionPago.add(rbCuenta);
 
         datosPagoObligatorios.add(panelEleccionPago);
@@ -255,6 +258,18 @@ public class FormularioCliente extends javax.swing.JFrame {
     private void comboPlanesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPlanesActionPerformed
         
     }//GEN-LAST:event_comboPlanesActionPerformed
+
+    private void rbTarjetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbTarjetaActionPerformed
+        panelIban.setVisible(false);
+    }//GEN-LAST:event_rbTarjetaActionPerformed
+
+    private void rbCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbCuentaActionPerformed
+        panelIban.setVisible(true);
+    }//GEN-LAST:event_rbCuentaActionPerformed
+
+    private void rbEfectivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbEfectivoActionPerformed
+        panelIban.setVisible(false);
+    }//GEN-LAST:event_rbEfectivoActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de cancelar? no se creará el cliente",
