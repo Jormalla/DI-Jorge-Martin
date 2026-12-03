@@ -323,7 +323,7 @@ public class FormularioCliente extends javax.swing.JDialog {
         // </editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FormularioCliente().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new FormularioCliente(null, true).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
