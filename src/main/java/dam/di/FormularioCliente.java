@@ -142,7 +142,7 @@ public class FormularioCliente extends javax.swing.JFrame {
 
         datosPago.add(datosPagoObligatorios);
 
-        panelIban.setBorder(javax.swing.BorderFactory.createEmptyBorder(85, 30, 85, 30));
+        panelIban.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 90, 20));
         panelIban.setLayout(new java.awt.GridLayout(2, 0));
 
         lbIban.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N

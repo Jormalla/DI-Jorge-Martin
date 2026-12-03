@@ -182,7 +182,7 @@
           <Properties>
             <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
               <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
-                <EmptyBorder bottom="85" left="30" right="30" top="85"/>
+                <EmptyBorder bottom="90" left="1" right="20" top="1"/>
               </Border>
             </Property>
           </Properties>
