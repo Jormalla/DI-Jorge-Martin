@@ -4,6 +4,11 @@
  */
 package dam.di;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
 import javax.swing.JOptionPane;
 
 import dam.di.config.Config;
@@ -23,6 +28,7 @@ public class FormularioCliente extends javax.swing.JDialog {
     private static final java.util.logging.Logger logger = java.util.logging.Logger
             .getLogger(FormularioCliente.class.getName());
     GestorClientes gestor = new GestorClientes();
+    private File imagenSeleccionada = null;
 
     /**
      * Creates new form FormularioCliente
@@ -46,7 +52,8 @@ public class FormularioCliente extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         botonesPago = new javax.swing.ButtonGroup();
@@ -99,7 +106,11 @@ public class FormularioCliente extends javax.swing.JDialog {
         setResizable(false);
         getContentPane().setLayout(new java.awt.BorderLayout(0, 20));
 
-        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
+        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30),
+                javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago",
+                        javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
+                        javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPago.setLayout(new java.awt.GridLayout(1, 2, 50, 0));
 
         datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1));
@@ -163,7 +174,11 @@ public class FormularioCliente extends javax.swing.JDialog {
 
         getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
 
-        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
+        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30),
+                javax.swing.BorderFactory.createTitledBorder(null, "Datos personales",
+                        javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
+                        javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPerso.setLayout(new java.awt.GridLayout(1, 2, 80, 0));
 
         colIzqPerso.setLayout(new java.awt.GridLayout(5, 2, 0, 5));
@@ -211,7 +226,9 @@ public class FormularioCliente extends javax.swing.JDialog {
         panelImagen.setLayout(new java.awt.GridLayout(1, 0, 10, 0));
 
         lbFoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbFoto.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 30), new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true)));
+        lbFoto.setBorder(
+                javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 30),
+                        new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true)));
         lbFoto.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         panelImagen.add(lbFoto);
 
@@ -264,45 +281,53 @@ public class FormularioCliente extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void comboPlanesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_comboPlanesActionPerformed
-        
-    }//GEN-LAST:event_comboPlanesActionPerformed
+    private void comboPlanesActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_comboPlanesActionPerformed
 
-    private void rbTarjetaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbTarjetaActionPerformed
+    }// GEN-LAST:event_comboPlanesActionPerformed
+
+    private void rbTarjetaActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_rbTarjetaActionPerformed
         panelIban.setVisible(false);
-    }//GEN-LAST:event_rbTarjetaActionPerformed
+    }// GEN-LAST:event_rbTarjetaActionPerformed
 
-    private void rbCuentaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbCuentaActionPerformed
+    private void rbCuentaActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_rbCuentaActionPerformed
         panelIban.setVisible(true);
-    }//GEN-LAST:event_rbCuentaActionPerformed
+    }// GEN-LAST:event_rbCuentaActionPerformed
 
-    private void rbEfectivoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_rbEfectivoActionPerformed
+    private void rbEfectivoActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_rbEfectivoActionPerformed
         panelIban.setVisible(false);
-    }//GEN-LAST:event_rbEfectivoActionPerformed
+    }// GEN-LAST:event_rbEfectivoActionPerformed
 
-    private void btnCrearGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearGuardarActionPerformed
+    private void btnCrearGuardarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCrearGuardarActionPerformed
         try {
             // ==== NOMBRE ====
             String nombre = tfNombre.getText();
             // No sigue el patrón
             if (!nombre.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
-                throw new ValorNoValidoException("Formulario cliente: El campo nombre no sigue el patrón de nombre posible");
+                throw new ValorNoValidoException(
+                        "Formulario cliente: El campo nombre no sigue el patrón de nombre posible");
             }
             // ==== APELLIDOS ====
             String apellidos = tfApellidos.getText();
             // No sigue el patrón
             if (!apellidos.matches(Config.PATRON_NOMBRE_APELLIDOS)) {
-                throw new ValorNoValidoException("Formulario cliente: El campo apellidos no sigue el patrón de nombre posible");
+                throw new ValorNoValidoException(
+                        "Formulario cliente: El campo apellidos no sigue el patrón de nombre posible");
             }
 
             // ==== DNI ====
             String dni = tfDni.getText();
             if (!gestor.validarDni(dni)) {
-                 throw new ValorNoValidoException("Formulario cliente: El campo dni no sigue el patrón de dni");
+                throw new ValorNoValidoException("Formulario cliente: El campo dni no sigue el patrón de dni");
             }
 
+            // ====== IMAGEN ======
+            if (imagenSeleccionada == null) {
+                throw new ValorNoValidoException("Formulario cliente: Es necesario subir una imagen");
+            }
+
+            // ======= DOMICILIO =========
             String domicilio = tfDomicilio.getText();
-            
+
             // ====== Estatura ======
             int estatura;
             if (!tfEstatura.getText().isEmpty()) {
@@ -331,10 +356,28 @@ public class FormularioCliente extends javax.swing.JDialog {
                 throw new ValorNoValidoException("Formulario cliente: Es necesario seleccionar un tipo de pago");
             }
 
+            // ======= GUARDA LA IMAGEN DEL CLIENTE =========
+            Path carpeta = java.nio.file.Paths.get("imagenes", "clientes"); // RUTA
+            Files.createDirectories(carpeta);
+
+            String nombreArchivo = imagenSeleccionada.getName();
+            String extension = nombreArchivo.substring(nombreArchivo.lastIndexOf('.'));
+
+            Path destino = carpeta.resolve(dni + extension);
+            Files.copy(imagenSeleccionada.toPath(), destino,
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+            String rutaImagen = destino.toString();
+
         } catch (ValorNoValidoException e) {
             System.err.println(e.getMessage());
+            // Error al subir la foto
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_CARGAR_IMAGEN, Config.MSG_TITULO_ERROR,
+                    JOptionPane.ERROR_MESSAGE);
+            System.err.println(ex.getMessage());
         }
-    }//GEN-LAST:event_btnCrearGuardarActionPerformed
+    }// GEN-LAST:event_btnCrearGuardarActionPerformed
 
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de cancelar? no se creará el cliente",
@@ -350,7 +393,9 @@ public class FormularioCliente extends javax.swing.JDialog {
                 .setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes", "jpg", "png", "jpeg"));
 
         if (buscadorImagenes.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
-            java.io.File archivo = buscadorImagenes.getSelectedFile();
+            File archivo = buscadorImagenes.getSelectedFile();
+            imagenSeleccionada = archivo;
+
             javax.swing.ImageIcon foto = new javax.swing.ImageIcon(archivo.getAbsolutePath());
             java.awt.Image escalada = foto.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(),
                     java.awt.Image.SCALE_SMOOTH);

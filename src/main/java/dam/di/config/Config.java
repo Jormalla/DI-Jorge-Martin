@@ -46,6 +46,7 @@ public class Config {
     public static final String MSG_TRABAJADORES_CORRUPTO = "Error al cargar trabajadores.dat. El archivo está corrupto o no sigue los parámetros";
     public static final String MSG_ERROR_PERMISOS_DIRECTORIOS = "No se pudo acceder correctamente a los archivos. Revise los permisos de la aplicación o las rutas";
     public static final String MSG_CLIENTES_CORRUPTO = "Error al cargar clientes.csv. El archivo está corrupto o no sigue los parámetros";
+    public static final String MSG_ERROR_CARGAR_IMAGEN = "No se pudo cargar la imagen, prueba de nuevo o con otra";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";
