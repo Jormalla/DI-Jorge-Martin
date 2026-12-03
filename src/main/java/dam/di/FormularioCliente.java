@@ -89,11 +89,12 @@ public class FormularioCliente extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("STEM-GYM formulario cliente");
+        setPreferredSize(new java.awt.Dimension(650, 534));
         setResizable(false);
         getContentPane().setLayout(new java.awt.BorderLayout(0, 20));
 
         datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
-        datosPago.setLayout(new java.awt.GridLayout(1, 2));
+        datosPago.setLayout(new java.awt.GridLayout(1, 2, 50, 0));
 
         datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1));
 
@@ -157,7 +158,7 @@ public class FormularioCliente extends javax.swing.JFrame {
         getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
 
         datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
-        datosPerso.setLayout(new java.awt.GridLayout(1, 2));
+        datosPerso.setLayout(new java.awt.GridLayout(1, 2, 80, 0));
 
         colIzqPerso.setLayout(new java.awt.GridLayout(5, 2, 0, 5));
 
@@ -198,20 +199,21 @@ public class FormularioCliente extends javax.swing.JFrame {
 
         datosPerso.add(colIzqPerso);
 
-        colDerechaPerso.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 80, 1, 1));
+        colDerechaPerso.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         colDerechaPerso.setLayout(new java.awt.GridLayout(2, 1));
 
-        panelImagen.setLayout(new java.awt.GridLayout(1, 0));
+        panelImagen.setLayout(new java.awt.GridLayout(1, 0, 10, 0));
 
         lbFoto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lbFoto.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        lbFoto.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 30), new javax.swing.border.LineBorder(new java.awt.Color(204, 204, 204), 1, true)));
         lbFoto.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
         panelImagen.add(lbFoto);
 
+        zonaBotonImagen.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 30));
         zonaBotonImagen.setLayout(new java.awt.GridLayout(3, 0));
         zonaBotonImagen.add(jLabel1);
 
-        btnSubirImagen.setText("Subir imagen*");
+        btnSubirImagen.setText("Subir");
         btnSubirImagen.addActionListener(this::btnSubirImagenActionPerformed);
         zonaBotonImagen.add(btnSubirImagen);
         zonaBotonImagen.add(jLabel2);
