@@ -9,6 +9,7 @@ import javax.swing.JOptionPane;
 import dam.di.config.Config;
 import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
+import dam.di.enums.Pago;
 import dam.di.enums.Plan;
 import dam.di.exceptions.ValorNoValidoException;
 import dam.di.gestores.GestorClientes;
@@ -299,13 +300,35 @@ public class FormularioCliente extends javax.swing.JDialog {
             if (!gestor.validarDni(dni)) {
                  throw new ValorNoValidoException("Formulario cliente: El campo dni no sigue el patrón de dni");
             }
+
             String domicilio = tfDomicilio.getText();
-            int estatura;
+            
             // ====== Estatura ======
+            int estatura;
             if (!tfEstatura.getText().isEmpty()) {
                 estatura = Integer.parseInt(tfEstatura.getText());
             } else {
                 estatura = -1;
+            }
+
+            // ====== CheckBox ACTIVO - PENDIENTE =====
+            boolean activo = chActivo.isSelected();
+            boolean pendiente = cbPendiente.isSelected();
+
+            // ======= PLAN ======
+            String planEscogido = comboPlanes.getSelectedItem().toString().toUpperCase();
+            Plan plan = Plan.valueOf(planEscogido);
+
+            // ======= PAGO ======
+            Pago pago;
+            if (rbEfectivo.isSelected()) {
+                pago = Pago.EFECTIVO;
+            } else if (rbTarjeta.isSelected()) {
+                pago = Pago.TARJETA;
+            } else if (rbCuenta.isSelected()) {
+                pago = Pago.CUENTA;
+            } else {
+                throw new ValorNoValidoException("Formulario cliente: Es necesario seleccionar un tipo de pago");
             }
 
         } catch (ValorNoValidoException e) {
