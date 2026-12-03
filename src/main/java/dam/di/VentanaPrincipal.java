@@ -478,7 +478,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }// GEN-LAST:event_detalleClienteSubMenuActionPerformed
 
     private void nuevoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_nuevoSubMenuActionPerformed
-        new FormularioCliente().setVisible(true);
+        new FormularioCliente(this,true).setVisible(true);
     }// GEN-LAST:event_nuevoSubMenuActionPerformed
 
     private void planesSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_planesSubMenuActionPerformed

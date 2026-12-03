@@ -14,7 +14,7 @@ import dam.di.enums.Plan;
  *
  * @author DAM
  */
-public class FormularioCliente extends javax.swing.JFrame {
+public class FormularioCliente extends javax.swing.JDialog {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger
             .getLogger(FormularioCliente.class.getName());
@@ -22,7 +22,8 @@ public class FormularioCliente extends javax.swing.JFrame {
     /**
      * Creates new form FormularioCliente
      */
-    public FormularioCliente() {
+    public FormularioCliente(java.awt.Frame parent, boolean modal) {
+        super(parent, modal);
         initComponents();
         setLocationRelativeTo(null);
         Componentes.aplicarTema(this);
