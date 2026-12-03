@@ -8,14 +8,17 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 import javax.swing.JOptionPane;
 
 import dam.di.config.Config;
 import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
+import dam.di.entidades.Cliente;
 import dam.di.enums.Pago;
 import dam.di.enums.Plan;
+import dam.di.exceptions.ArchivoCorruptoException;
 import dam.di.exceptions.ValorNoValidoException;
 import dam.di.gestores.GestorClientes;
 
@@ -338,20 +341,24 @@ public class FormularioCliente extends javax.swing.JDialog {
             }
 
             // ======= DOMICILIO =========
-            String domicilio = tfDomicilio.getText();
+            String domicilio = null;
+            if (!tfDomicilio.getText().isEmpty()) {
+                domicilio = tfDomicilio.getText();
+            }
 
             // ====== Estatura ======
-            int estatura;
+            int estatura = -1;
             if (!tfEstatura.getText().isEmpty()) {
                 try {
                     estatura = Integer.parseInt(tfEstatura.getText());
                     if (estatura < Config.MIN_ALTURA || estatura > Config.MAX_ALTURA) {
-                        throw new ValorNoValidoException("El campo estatura debe ser un número entre " + Config.MIN_ALTURA + " y " + Config.MAX_ALTURA);
+                        throw new ValorNoValidoException("El campo estatura debe ser un número entre "
+                                + Config.MIN_ALTURA + " y " + Config.MAX_ALTURA);
                     }
                 } catch (NumberFormatException errorNumero) {
                     throw new ValorNoValidoException("El campo estatura debe ser un número");
                 }
-            } 
+            }
 
             // ====== CheckBox ACTIVO - PENDIENTE =====
             boolean activo = chActivo.isSelected();
@@ -373,15 +380,6 @@ public class FormularioCliente extends javax.swing.JDialog {
                 throw new ValorNoValidoException("Es necesario seleccionar un tipo de pago");
             }
 
-            // ======== IBAN =========== //
-            if (rbCuenta.isSelected()) {
-                String iban = tfIban.getText().trim();
-                // Comprueba que el iban sea el correcto
-                if (iban.isEmpty() || !gestor.validarIban(iban)) {
-                    throw new ValorNoValidoException("Es necesario un iban válido en el tipo de pago CUENTA");
-                }
-            }
-
             // ======= GUARDA LA IMAGEN DEL CLIENTE =========
             Path carpeta = Config.RUTA_FOTOS_CLIENTES; // RUTA
             Files.createDirectories(carpeta);
@@ -393,15 +391,44 @@ public class FormularioCliente extends javax.swing.JDialog {
             Files.copy(imagenSeleccionada.toPath(), destino,
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING);
 
-            String rutaImagen = destino.toString();
+            // ======= CREA AL CLIENTE Y AGREGA LOS CAMPOS NO OBLIGATORIOS ========== //
+            Cliente nuevoCliente = new Cliente(nombre, apellidos, dni, destino, activo, pendiente, plan, pago);
 
+            // ======== IBAN =========== //
+            if (rbCuenta.isSelected()) {
+                String iban = tfIban.getText().trim();
+                // Comprueba que el iban sea el correcto
+                if (iban.isEmpty() || !gestor.validarIban(iban)) {
+                    throw new ValorNoValidoException("Es necesario un iban válido en el tipo de pago CUENTA");
+                }
+                nuevoCliente.setIban(iban);
+            }
+
+            if (estatura != -1) {
+                nuevoCliente.setEstatura(estatura);
+            }
+
+            if (domicilio != null) {
+                nuevoCliente.setDomicilio(domicilio);
+            }
+
+            // Añade el nuevo cliente
+            List<Cliente> clientes = gestor.cargarClientes();
+            clientes.add(nuevoCliente);
+            gestor.guardarClientes(clientes);
+
+            // ======= MENSAJES DE ERROR ============
         } catch (ValorNoValidoException e) {
-            System.err.println(e.getMessage());
+            JOptionPane.showMessageDialog(this, e.getMessage(), Config.MSG_TITULO_ERROR,
+                    JOptionPane.ERROR_MESSAGE);
             // Error al subir la foto
         } catch (IOException ex) {
             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_CARGAR_IMAGEN, Config.MSG_TITULO_ERROR,
                     JOptionPane.ERROR_MESSAGE);
             System.err.println(ex.getMessage());
+        } catch (ArchivoCorruptoException exc) {
+             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_CLIENTES_CORRUPTO, Config.MSG_TITULO_ERROR,
+                    JOptionPane.ERROR_MESSAGE);
         }
     }// GEN-LAST:event_btnCrearGuardarActionPerformed
 
