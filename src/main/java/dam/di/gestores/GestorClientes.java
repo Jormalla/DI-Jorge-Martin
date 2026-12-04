@@ -10,7 +10,9 @@ import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import dam.di.config.Config;
 import dam.di.entidades.Cliente;
@@ -117,7 +119,8 @@ public class GestorClientes {
      * @throws IOException              En caso de que no tenga permisos de lectura,
      *                                  escritua o ejecución
      * @throws ArchivoCorruptoException En caso de que el csv no contenga los
-     *                                  parámetros pedidos
+     *                                  parámetros pedidos, tenga un cliente sin
+     *                                  foto o un dni repetido
      * @throws ValorNoValidoException   si algún campo del cliente, al crearlo es
      *                                  erróneo
      */
@@ -153,6 +156,9 @@ public class GestorClientes {
         if (CABECERA.length != Config.NUM_COLUMNAS_CLIENTES) {
             throw new ArchivoCorruptoException("Error al cargar clientes.csv: No tiene la cabecera esperada");
         }
+
+        // Guarda los dni ya cargados para detectar repetidos
+        Set<String> dnisCargados = new HashSet<>();
         String[] columnas;
         // Recorre el resto del csv
         for (int i = 1; i < texto.size(); i++) {
@@ -169,7 +175,7 @@ public class GestorClientes {
             try {
                 String nombre = columnas[0];
                 String apellidos = columnas[1];
-                String dni = columnas[2];
+                String dni = columnas[2].trim().toUpperCase();
 
                 // Comprueba que el dni sea válido
                 if (!validarDni(dni)) {
@@ -177,9 +183,22 @@ public class GestorClientes {
                             "Error al cargar clientes.csv: La fila " + filaReal + " no contiene un dni posible");
                 }
 
+                // Comprueba que el dni no esté repetido (add devuelve false si ya estaba)
+                if (!dnisCargados.add(dni)) {
+                    throw new ArchivoCorruptoException(
+                            "Error al cargar clientes.csv: El dni de la fila " + filaReal + " está repetido");
+                }
+
                 String domicilio = columnas[3];
                 int estatura = Integer.parseInt(columnas[4]);
-                String foto = columnas[5];
+                String foto = columnas[5].trim();
+
+                // La foto es obligatoria
+                if (foto.isEmpty() || "null".equalsIgnoreCase(foto)) {
+                    throw new ArchivoCorruptoException(
+                            "Error al cargar clientes.csv: La fila " + filaReal + " no tiene ruta de foto");
+                }
+
                 String valorActivo = columnas[6].trim();
                 String valorPendiente = columnas[7].trim();
 
@@ -216,12 +235,8 @@ public class GestorClientes {
                 }
 
                 // Transforma el string a ruta
-                Path rutaFoto;
-                if (foto.isEmpty() || "null".equalsIgnoreCase(foto)) {
-                    rutaFoto = null;
-                } else {
-                    rutaFoto = Path.of(foto);
-                }
+                Path rutaFoto = Path.of(foto);
+
                 // Transforma el plan y el pago
                 Plan tipoPlan = Plan.valueOf(plan);
                 Pago tipoPago = Pago.valueOf(pago);
@@ -277,7 +292,7 @@ public class GestorClientes {
                     cliente.getDni(),
                     cliente.getDomicilio() == null ? "null" : cliente.getDomicilio(),
                     String.valueOf(cliente.getEstatura()),
-                    cliente.getRutaFoto() == null ? "null" : cliente.getRutaFoto().toString(),
+                    cliente.getRutaFoto().toString(),
                     String.valueOf(cliente.isActivo()),
                     String.valueOf(cliente.isPendiente()),
                     cliente.getPlan().name(),
