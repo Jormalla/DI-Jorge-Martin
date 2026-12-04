@@ -479,6 +479,18 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     private void nuevoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_nuevoSubMenuActionPerformed
         new FormularioCliente(this,true).setVisible(true);
+        // Carga los clientes de nuevo
+        try {
+            clientes = gestor.cargarClientes();
+            filtrarClientes();
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Hubo un error al intentar recargar los clientes. Abra y cierre el programa",
+                Config.MSG_TITULO_ERROR,
+                JOptionPane.ERROR_MESSAGE);
+        }
+
     }// GEN-LAST:event_nuevoSubMenuActionPerformed
 
     private void planesSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_planesSubMenuActionPerformed

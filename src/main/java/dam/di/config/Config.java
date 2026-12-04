@@ -50,6 +50,8 @@ public class Config {
     public static final String MSG_CLIENTES_CORRUPTO = "Error al cargar clientes.csv. El archivo está corrupto o no sigue los parámetros";
     public static final String MSG_ERROR_CARGAR_IMAGEN = "No se pudo cargar la imagen, prueba de nuevo o con otra";
     public static final String MSG_ERROR_CLIENTES_CORRUPTO = "Hubo un fallo al cargar los clientes. Revisa clientes.csv";
+    public static final String MSG_CLIENTE_CREADO = "El cliente se ha creado con éxito";
+    public static final String MSG_CLIENTE_ACTUALIZADO = "El cliente se ha actualizado con éxito";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";
