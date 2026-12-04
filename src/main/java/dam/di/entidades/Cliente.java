@@ -31,7 +31,7 @@ public class Cliente {
         setNombre(nombre);
         setApellidos(apellidos);
         this.dni = dni;
-        this.rutaFoto = rutaFoto;
+        setRutaFoto(rutaFoto);
         this.activo = activo;
         this.pendiente = pendiente;
         this.plan = plan;
@@ -114,7 +114,16 @@ public class Cliente {
         return rutaFoto;
     }
 
-    public void setRutaFoto(Path rutaFoto) {
+    /**
+     * Método para asignar la ruta de la foto del cliente
+     *
+     * @param rutaFoto ruta de la foto del cliente
+     * @throws ValorNoValidoException se lanza si la ruta es null
+     */
+    public void setRutaFoto(Path rutaFoto) throws ValorNoValidoException {
+        if (rutaFoto == null) {
+            throw new ValorNoValidoException("Error en cliente, campo foto: La ruta de la foto es obligatoria");
+        }
         this.rutaFoto = rutaFoto;
     }
 
