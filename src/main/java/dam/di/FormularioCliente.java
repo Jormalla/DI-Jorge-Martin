@@ -329,7 +329,7 @@ public class FormularioCliente extends javax.swing.JDialog {
             String dni = tfDni.getText();
             if (dni.isEmpty()) {
                 throw new ValorNoValidoException(
-                        "El campo apellidos no debe estar vacío");
+                        "El campo dni no debe estar vacío");
             }
             if (!gestor.validarDni(dni)) {
                 throw new ValorNoValidoException("El campo dni no sigue el patrón de dni");

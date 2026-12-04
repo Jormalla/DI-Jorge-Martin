@@ -303,4 +303,24 @@ public class GestorClientes {
         // Vacía el archivo y escribe todas las líneas de cero
         Files.write(archivo, lineas, StandardCharsets.UTF_8);
     }
+
+    /**
+     * Método para buscar un cliente según su dni
+     * @param dni dni del cliente que queremos buscar
+     * @return devuelve el cliente. {@code null} si no lo encuentra
+     * @throws IOException
+     * @throws ArchivoCorruptoException
+     * @throws ValorNoValidoException
+     */
+    public Cliente buscarCliente(String dni) throws IOException, ArchivoCorruptoException, ValorNoValidoException{
+        Cliente clienteBuscado = null;
+        List<Cliente> clientes = cargarClientes();
+        for (Cliente cliente : clientes) {
+            if (cliente.getDni().equals(dni)) {
+                clienteBuscado = cliente;
+                break;
+            }
+        }
+        return clienteBuscado;
+    }
 }
