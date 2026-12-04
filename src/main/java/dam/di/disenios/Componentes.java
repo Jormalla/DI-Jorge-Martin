@@ -100,6 +100,21 @@ public class Componentes {
     }
 
     /**
+     * Método que le da un borde neon a componentes
+     * 
+     * @return devuelve un borde neon
+     */
+    private static Border crearBordeNeon() {
+        Color neon = Color.decode(ColorDisenio.AZUL_NEON);
+        Color halo = new Color(neon.getRed(), neon.getGreen(), neon.getBlue(), 90);
+        return BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(halo, 2),
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(neon, 1),
+                        BorderFactory.createEmptyBorder(2, 6, 2, 6)));
+    }
+
+    /**
      * Aplica a todos los componentes los colores del programa
      *
      * @param contenedor El contenedor raíz donde se aplicara el estilo
@@ -121,11 +136,32 @@ public class Componentes {
                 componente.setBackground(Color.decode(ColorDisenio.NEGRO));
                 componente.setForeground(Color.decode(ColorDisenio.BLANCO));
 
-                // Aplica el tema al textfield
+                // Aplica el tema al textfield y passwordfield
             } else if (componente instanceof JTextField) {
-                componente.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
-                componente.setForeground(Color.decode(ColorDisenio.BLANCO));
+                final JTextField CAMPO = (JTextField) componente;
+                CAMPO.setBackground(Color.decode(ColorDisenio.GRIS_TEXTFIELD));
+                CAMPO.setForeground(Color.decode(ColorDisenio.BLANCO));
+                CAMPO.setCaretColor(Color.decode(ColorDisenio.BLANCO));
 
+                // Evita duplicar el listener si se vuelve a llamar a aplicarTema
+                if (CAMPO.getClientProperty("temaFocus") == null) {
+                    CAMPO.putClientProperty("temaFocus", Boolean.TRUE);
+
+                    final Border BORDE_ORIGINAL = CAMPO.getBorder();
+                    final Border BORDE_NEON = crearBordeNeon();
+
+                    CAMPO.addFocusListener(new java.awt.event.FocusAdapter() {
+                        @Override
+                        public void focusGained(java.awt.event.FocusEvent e) {
+                            CAMPO.setBorder(BORDE_NEON);
+                        }
+
+                        @Override
+                        public void focusLost(java.awt.event.FocusEvent e) {
+                            CAMPO.setBorder(BORDE_ORIGINAL);
+                        }
+                    });
+                }
                 // Aplica el tema a los checkbox y radio buttons
             } else if (componente instanceof JCheckBox || componente instanceof JRadioButton) {
                 AbstractButton check = (AbstractButton) componente;
@@ -161,7 +197,7 @@ public class Componentes {
                             setBackground(Color.decode(ColorDisenio.GRIS_COMO_BOX));
                             setForeground(Color.decode(ColorDisenio.NEGRO));
                         }
-                        
+
                         return this;
                     }
                 });
