@@ -110,6 +110,8 @@ public class FormularioCliente extends javax.swing.JDialog {
         lbPendiente = new javax.swing.JLabel();
         cbPendiente = new javax.swing.JCheckBox();
         zonaBotones = new javax.swing.JPanel();
+        etiquetaObligatorio = new javax.swing.JLabel();
+        botonesCancelarGuardar = new javax.swing.JPanel();
         btnCancelar = new javax.swing.JButton();
         btnCrearGuardar = new javax.swing.JButton();
 
@@ -269,15 +271,24 @@ public class FormularioCliente extends javax.swing.JDialog {
         zonaBotones.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         zonaBotones.setMaximumSize(new java.awt.Dimension(200, 200));
         zonaBotones.setMinimumSize(new java.awt.Dimension(100, 100));
-        zonaBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+        zonaBotones.setLayout(new java.awt.GridLayout(1, 2));
+
+        etiquetaObligatorio.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        etiquetaObligatorio.setText("Obligatorio*");
+        etiquetaObligatorio.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 1));
+        zonaBotones.add(etiquetaObligatorio);
+
+        botonesCancelarGuardar.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
 
         btnCancelar.setText("Cancelar");
         btnCancelar.addActionListener(this::btnCancelarActionPerformed);
-        zonaBotones.add(btnCancelar);
+        botonesCancelarGuardar.add(btnCancelar);
 
         btnCrearGuardar.setText("Crear");
         btnCrearGuardar.addActionListener(this::btnCrearGuardarActionPerformed);
-        zonaBotones.add(btnCrearGuardar);
+        botonesCancelarGuardar.add(btnCrearGuardar);
+
+        zonaBotones.add(botonesCancelarGuardar);
 
         getContentPane().add(zonaBotones, java.awt.BorderLayout.PAGE_END);
 
@@ -496,6 +507,7 @@ public class FormularioCliente extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel botonesCancelarGuardar;
     private javax.swing.ButtonGroup botonesPago;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCrearGuardar;
@@ -508,6 +520,7 @@ public class FormularioCliente extends javax.swing.JDialog {
     private javax.swing.JPanel datosPago;
     private javax.swing.JPanel datosPagoObligatorios;
     private javax.swing.JPanel datosPerso;
+    private javax.swing.JLabel etiquetaObligatorio;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
