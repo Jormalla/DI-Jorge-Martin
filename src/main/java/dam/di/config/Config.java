@@ -23,7 +23,8 @@ public class Config {
     public static final Path RUTA_BBDD_CLIENTES = Path.of("datos", "clientes.csv");
     public static final Path RUTA_LOGS_REGISTROS = Path.of("logs", "registros.log");
     public static final Path RUTA_LOGS_ERRORES = Path.of("logs", "error.log");
-    public static final Path RUTA_FOTOS_CLIENTES = Path.of("src", "Fotos_clientes");
+    public static final Path RUTA_FOTOS_CLIENTES = Path.of("src", "img", "Fotos_clientes");
+    public static final Path RUTA_FOTO_PLACEHOLDER = Path.of("src", "img", "PlaceHolders", "formularioPlaceHolder.png");
 
     // ========== CLIENTES =========== //
     public static final String CABECERA_CLIENTES = "NOMBRE;APELLIDOS;DNI;DOMICILIO;ESTATURA;FOTO;ACTIVO;PENDIENTE;PLAN;PAGO;IBAN";

@@ -335,6 +335,10 @@ public class FormularioCliente extends javax.swing.JDialog {
                 throw new ValorNoValidoException("El campo dni no sigue el patrón de dni");
             }
 
+            if (gestor.buscarCliente(dni) != null) {
+                throw new ValorNoValidoException("Ya existe un cliente con ese dni");
+            }
+
             // ====== IMAGEN ======
             if (imagenSeleccionada == null) {
                 throw new ValorNoValidoException("Es necesario subir una imagen");
