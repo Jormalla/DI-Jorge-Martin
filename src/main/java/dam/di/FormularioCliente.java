@@ -241,7 +241,7 @@ public class FormularioCliente extends javax.swing.JDialog {
         zonaBotonImagen.setLayout(new java.awt.GridLayout(3, 0));
         zonaBotonImagen.add(jLabel1);
 
-        btnSubirImagen.setText("Subir");
+        btnSubirImagen.setText("Subir*");
         btnSubirImagen.addActionListener(this::btnSubirImagenActionPerformed);
         zonaBotonImagen.add(btnSubirImagen);
         zonaBotonImagen.add(jLabel2);
