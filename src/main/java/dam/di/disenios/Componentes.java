@@ -10,6 +10,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
+import java.awt.Insets;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 
@@ -104,14 +105,19 @@ public class Componentes {
      * 
      * @return devuelve un borde neon
      */
-    private static Border crearBordeNeon() {
+    private static Border crearBordeNeon(Insets original) {
         Color neon = Color.decode(ColorDisenio.AZUL_NEON);
         Color halo = new Color(neon.getRed(), neon.getGreen(), neon.getBlue(), 90);
+        // las dos líneas ocupan 3 px por lado; el resto lo rellena el espacio vacío
+        int arriba = Math.max(0, original.top - 3);
+        int izquierda = Math.max(0, original.left - 3);
+        int abajo = Math.max(0, original.bottom - 3);
+        int derecha = Math.max(0, original.right - 3);
         return BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(halo, 2),
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(neon, 1),
-                        BorderFactory.createEmptyBorder(2, 6, 2, 6)));
+                        BorderFactory.createEmptyBorder(arriba, izquierda, abajo, derecha)));
     }
 
     /**
@@ -148,7 +154,7 @@ public class Componentes {
                     CAMPO.putClientProperty("temaFocus", Boolean.TRUE);
 
                     final Border BORDE_ORIGINAL = CAMPO.getBorder();
-                    final Border BORDE_NEON = crearBordeNeon();
+                    final Border BORDE_NEON = crearBordeNeon(BORDE_ORIGINAL.getBorderInsets(CAMPO));
 
                     CAMPO.addFocusListener(new java.awt.event.FocusAdapter() {
                         @Override
