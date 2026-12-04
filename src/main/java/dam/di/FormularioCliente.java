@@ -4,12 +4,15 @@
  */
 package dam.di;
 
+import java.awt.Image;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 
 import dam.di.config.Config;
@@ -44,6 +47,13 @@ public class FormularioCliente extends javax.swing.JDialog {
         btnCancelar.setBackground(java.awt.Color.decode(ColorDisenio.GRIS));
         btnCancelar.setForeground(java.awt.Color.decode(ColorDisenio.BLANCO));
         panelIban.setVisible(false);
+
+        // Placeholder imagen del formulario
+        ImageIcon fotoPlaceHolder = new ImageIcon(Config.RUTA_FOTO_PLACEHOLDER.toFile().getAbsolutePath());
+        Image escaladaPlaceHolder = fotoPlaceHolder.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(),
+                    Image.SCALE_SMOOTH);
+        lbFoto.setIcon(new ImageIcon(escaladaPlaceHolder));
+
     }
 
     /**
@@ -445,18 +455,18 @@ public class FormularioCliente extends javax.swing.JDialog {
     }// GEN-LAST:event_btnCancelarActionPerformed
 
     private void btnSubirImagenActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnSubirImagenActionPerformed
-        javax.swing.JFileChooser buscadorImagenes = new javax.swing.JFileChooser();
+        JFileChooser buscadorImagenes = new JFileChooser();
         buscadorImagenes
                 .setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("Imágenes", "jpg", "png", "jpeg"));
 
-        if (buscadorImagenes.showOpenDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        if (buscadorImagenes.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
             File archivo = buscadorImagenes.getSelectedFile();
             imagenSeleccionada = archivo;
 
-            javax.swing.ImageIcon foto = new javax.swing.ImageIcon(archivo.getAbsolutePath());
-            java.awt.Image escalada = foto.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(),
-                    java.awt.Image.SCALE_SMOOTH);
-            lbFoto.setIcon(new javax.swing.ImageIcon(escalada));
+            ImageIcon foto = new ImageIcon(archivo.getAbsolutePath());
+            Image escalada = foto.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(),
+                    Image.SCALE_SMOOTH);
+            lbFoto.setIcon(new ImageIcon(escalada));
         }
 
     }// GEN-LAST:event_btnSubirImagenActionPerformed

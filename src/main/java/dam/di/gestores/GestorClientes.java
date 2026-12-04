@@ -77,7 +77,7 @@ public class GestorClientes {
      * @param iban iban que se quiere comprobar
      * @return devuelve true si es válido, false si no
      */
-    public static boolean validarIban(String iban) {
+    public boolean validarIban(String iban) {
         if (iban == null) {
             return false;
         }
