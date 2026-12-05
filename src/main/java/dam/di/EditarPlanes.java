@@ -103,12 +103,12 @@ public class EditarPlanes extends javax.swing.JDialog {
                                     "Error al cargar planes.csv: Uno o más datos tienen valor negativo");
                         }
                     }
-
-                    // Pone en los textField el plan que había
-                    tfPlanDiario.setText(columnas[0]);
-                    tfPlanSemanal.setText(columnas[1]);
-                    tfPlanMensual.setText(columnas[2]);
                 }
+
+                // Pone en los textField el plan que había
+                tfPlanDiario.setText(columnas[0]);
+                tfPlanSemanal.setText(columnas[1]);
+                tfPlanMensual.setText(columnas[2]);
             }
 
             // EXCEPTIONS
