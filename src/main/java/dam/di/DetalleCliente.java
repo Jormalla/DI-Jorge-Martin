@@ -11,6 +11,7 @@ import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 
 import dam.di.config.Config;
+import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.entidades.Cliente;
 import dam.di.exceptions.ArchivoCorruptoException;
@@ -43,6 +44,8 @@ public class DetalleCliente extends javax.swing.JDialog {
 
         // Aplico el tema
         Componentes.aplicarTema(this);
+
+        btnCerrar.setBackground(java.awt.Color.decode(ColorDisenio.GRIS));
     }
 
     /**
