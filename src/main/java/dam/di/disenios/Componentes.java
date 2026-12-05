@@ -101,24 +101,26 @@ public class Componentes {
     }
 
     /**
-     * Método que le da un borde neon a componentes
+     * Método para aplicar un borde neon. Se usará en los focus de elementos
+     * textfield y passwordfield
      * 
-     * @return devuelve un borde neon
+     * @param original insets del componente original
+     * @return devuelve un borde neon (que simula un neon)
      */
-    // 1) La firma: ahora recibe los insets del borde original
     private static Border crearBordeNeon(Insets original) {
         Color neon = Color.decode(ColorDisenio.AZUL_NEON);
         Color halo = new Color(neon.getRed(), neon.getGreen(), neon.getBlue(), 90);
         return BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(halo, 2),
+                BorderFactory.createEmptyBorder(2, 2, 2, 2),
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(neon, 1),
-                        // 2) El hueco interior ya no es (2, 6, 2, 6): se calcula
-                        BorderFactory.createEmptyBorder(
-                                Math.max(0, original.top - 3),
-                                Math.max(0, original.left - 3),
-                                Math.max(0, original.bottom - 3),
-                                Math.max(0, original.right - 3))));
+                        BorderFactory.createCompoundBorder(
+                                BorderFactory.createLineBorder(halo, 2),
+                                BorderFactory.createEmptyBorder(
+                                        Math.max(0, original.top - 5),
+                                        Math.max(0, original.left - 5),
+                                        Math.max(0, original.bottom - 5),
+                                        Math.max(0, original.right - 5)))));
     }
 
     /**
