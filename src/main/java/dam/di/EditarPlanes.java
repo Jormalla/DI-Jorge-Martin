@@ -80,36 +80,36 @@ public class EditarPlanes extends javax.swing.JDialog {
                         "Error al cargar planes.csv: El archivo contiene filas innecesarias");
             }
 
-            // Comienza a ver el contenido del csv
-            String[] columnas;
-            // Recorre el resto del csv
-            for (int i = 1; i < Config.MAX_FILAS_PLANES; i++) {
-                columnas = texto.get(i).split(";", -1);
-                // Comprueba que tenga el número de columnas esperado - Si no, es que está vacío
-                // y escribe el contenido default
-                if (columnas.length != Config.NUM_COLUMNAS_PLANES) {
-                    List<String> lineas = new ArrayList<>();
-                    lineas.add(Config.CABECERA_PLANES);
-                    lineas.add(String.valueOf(Config.PRECIO_DIARIO_DEFAULT) + ";"
-                            + String.valueOf(Config.PRECIO_SEMANAL_DEFAULT) + ";" +
-                            String.valueOf(Config.PRECIO_MENSUAL_DEFAULT));
-                    Files.write(archivo, lineas, StandardCharsets.UTF_8);
-                } else {
+            // Si falta (solo hay cabecera) o no tiene el número de columnas esperado, se
+            // escriben los valores por defecto
+            String[] columnas = null;
+            if (texto.size() > 1) {
+                columnas = texto.get(1).split(";", -1);
+            }
 
-                    // Para comprobar que sean números double - si no, van a la exception
-                    for (String columna : columnas) {
-                        if (Double.parseDouble(columna.trim()) < 0) {
-                            throw new ArchivoCorruptoException(
-                                    "Error al cargar planes.csv: Uno o más datos tienen valor negativo");
-                        }
+            if (columnas == null || columnas.length != Config.NUM_COLUMNAS_PLANES) {
+                columnas = new String[] {
+                        String.valueOf(Config.PRECIO_DIARIO_DEFAULT),
+                        String.valueOf(Config.PRECIO_SEMANAL_DEFAULT),
+                        String.valueOf(Config.PRECIO_MENSUAL_DEFAULT) };
+                List<String> lineas = new ArrayList<>();
+                lineas.add(Config.CABECERA_PLANES);
+                lineas.add(String.join(";", columnas));
+                Files.write(archivo, lineas, StandardCharsets.UTF_8);
+            } else {
+                // Para comprobar que sean números double - si no, van a la exception
+                for (String columna : columnas) {
+                    if (Double.parseDouble(columna.trim()) < 0) {
+                        throw new ArchivoCorruptoException(
+                                "Error al cargar planes.csv: Uno o más datos tienen valor negativo");
                     }
                 }
-
-                // Pone en los textField el plan que había
-                tfPlanDiario.setText(columnas[0]);
-                tfPlanSemanal.setText(columnas[1]);
-                tfPlanMensual.setText(columnas[2]);
             }
+
+            // Pone en los textField el plan que había
+            tfPlanDiario.setText(columnas[0]);
+            tfPlanSemanal.setText(columnas[1]);
+            tfPlanMensual.setText(columnas[2]);
 
             // EXCEPTIONS
         } catch (NumberFormatException e) {
