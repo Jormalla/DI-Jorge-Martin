@@ -35,12 +35,13 @@ public class FormularioCliente extends javax.swing.JDialog {
             .getLogger(FormularioCliente.class.getName());
     GestorClientes gestor = new GestorClientes();
     private File imagenSeleccionada = null;
+    private Cliente clienteEditar = null; // null = creando uno nuevo
 
     /**
      * Creates new form FormularioCliente
      */
-    public FormularioCliente(java.awt.Frame parent, boolean modal) {
-        super(parent, modal);
+    public FormularioCliente(java.awt.Window parent, boolean modal) {
+        super(parent, modal ? java.awt.Dialog.ModalityType.APPLICATION_MODAL : java.awt.Dialog.ModalityType.MODELESS);
         initComponents();
         setLocationRelativeTo(null);
         Componentes.aplicarTema(this);
@@ -51,9 +52,45 @@ public class FormularioCliente extends javax.swing.JDialog {
         // Placeholder imagen del formulario
         ImageIcon fotoPlaceHolder = new ImageIcon(Config.RUTA_FOTO_PLACEHOLDER.toFile().getAbsolutePath());
         Image escaladaPlaceHolder = fotoPlaceHolder.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(),
-                    Image.SCALE_SMOOTH);
+                Image.SCALE_SMOOTH);
         lbFoto.setIcon(new ImageIcon(escaladaPlaceHolder));
 
+    }
+
+    public FormularioCliente(java.awt.Window parent, boolean modal, Cliente cliente) {
+        this(parent, modal);
+        clienteEditar = cliente;
+        setTitle("STEM-GYM editar cliente");
+        btnCrearGuardar.setText("Guardar");
+
+        tfNombre.setText(cliente.getNombre());
+        tfApellidos.setText(cliente.getApellidos());
+        tfDni.setText(cliente.getDni());
+        tfDni.setEditable(false); // el dni identifica al cliente, no se cambia
+        tfDomicilio.setText(cliente.getDomicilio() == null ? "" : cliente.getDomicilio());
+        tfEstatura.setText(cliente.getEstatura() == -1 ? "" : String.valueOf(cliente.getEstatura()));
+        chActivo.setSelected(cliente.isActivo());
+        cbPendiente.setSelected(cliente.isPendiente());
+
+        // Plan
+        String plan = cliente.getPlan().name();
+        comboPlanes.setSelectedItem(plan.charAt(0) + plan.substring(1).toLowerCase());
+
+        // Pago
+        switch (cliente.getPago()) {
+            case EFECTIVO -> rbEfectivo.setSelected(true);
+            case TARJETA -> rbTarjeta.setSelected(true);
+            case CUENTA -> {
+                rbCuenta.setSelected(true);
+                panelIban.setVisible(true);
+                tfIban.setText(cliente.getIban() == null ? "" : cliente.getIban());
+            }
+        }
+
+        // Foto actual del cliente
+        ImageIcon foto = new ImageIcon(cliente.getRutaFoto().toAbsolutePath().toString());
+        lbFoto.setIcon(new ImageIcon(foto.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(),
+                Image.SCALE_SMOOTH)));
     }
 
     /**
@@ -66,7 +103,8 @@ public class FormularioCliente extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         botonesPago = new javax.swing.ButtonGroup();
@@ -121,7 +159,11 @@ public class FormularioCliente extends javax.swing.JDialog {
         setResizable(false);
         getContentPane().setLayout(new java.awt.BorderLayout(0, 20));
 
-        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
+        datosPago.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30),
+                javax.swing.BorderFactory.createTitledBorder(null, "Datos de pago",
+                        javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
+                        javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPago.setLayout(new java.awt.GridLayout(1, 2, 50, 0));
 
         datosPagoObligatorios.setLayout(new java.awt.GridLayout(2, 1));
@@ -185,7 +227,11 @@ public class FormularioCliente extends javax.swing.JDialog {
 
         getContentPane().add(datosPago, java.awt.BorderLayout.CENTER);
 
-        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30), javax.swing.BorderFactory.createTitledBorder(null, "Datos personales", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
+        datosPerso.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                javax.swing.BorderFactory.createEmptyBorder(20, 30, 1, 30),
+                javax.swing.BorderFactory.createTitledBorder(null, "Datos personales",
+                        javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION,
+                        javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Segoe UI", 1, 18)))); // NOI18N
         datosPerso.setLayout(new java.awt.GridLayout(1, 2, 80, 0));
 
         colIzqPerso.setLayout(new java.awt.GridLayout(5, 2, 0, 5));
@@ -346,12 +392,12 @@ public class FormularioCliente extends javax.swing.JDialog {
                 throw new ValorNoValidoException("El campo dni no sigue el patrón de dni");
             }
 
-            if (gestor.buscarCliente(dni) != null) {
+            if (clienteEditar == null && gestor.buscarCliente(dni) != null) {
                 throw new ValorNoValidoException("Ya existe un cliente con ese dni");
             }
 
             // ====== IMAGEN ======
-            if (imagenSeleccionada == null) {
+            if (imagenSeleccionada == null && clienteEditar == null) {
                 throw new ValorNoValidoException("Es necesario subir una imagen");
             }
 
@@ -396,15 +442,26 @@ public class FormularioCliente extends javax.swing.JDialog {
             }
 
             // ======= GUARDA LA IMAGEN DEL CLIENTE =========
-            Path carpeta = Config.RUTA_FOTOS_CLIENTES; // RUTA
-            Files.createDirectories(carpeta);
+            Path destino;
+            if (imagenSeleccionada != null) {
+                Path carpeta = Config.RUTA_FOTOS_CLIENTES; // RUTA
+                Files.createDirectories(carpeta);
 
-            String nombreArchivo = imagenSeleccionada.getName();
-            String extension = nombreArchivo.substring(nombreArchivo.lastIndexOf('.'));
+                String nombreArchivo = imagenSeleccionada.getName();
+                String extension = nombreArchivo.substring(nombreArchivo.lastIndexOf('.'));
 
-            Path destino = carpeta.resolve(dni + extension);
-            Files.copy(imagenSeleccionada.toPath(), destino,
-                    java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                destino = carpeta.resolve(dni + extension);
+                Files.copy(imagenSeleccionada.toPath(), destino,
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+
+                // Si al editar la foto nueva tiene otra extensión, borra la antigua
+                if (clienteEditar != null && !clienteEditar.getRutaFoto().equals(destino)) {
+                    Files.deleteIfExists(clienteEditar.getRutaFoto());
+                }
+            } else {
+                // Edición sin foto nueva se queda la que tenía
+                destino = clienteEditar.getRutaFoto();
+            }
 
             // ======= CREA AL CLIENTE Y AGREGA LOS CAMPOS NO OBLIGATORIOS ========== //
             Cliente nuevoCliente = new Cliente(nombre, apellidos, dni, destino, activo, pendiente, plan, pago);
@@ -427,14 +484,26 @@ public class FormularioCliente extends javax.swing.JDialog {
                 nuevoCliente.setDomicilio(domicilio);
             }
 
-            // Añade el nuevo cliente
+            // Carga los clientes
             List<Cliente> clientes = gestor.cargarClientes();
-            clientes.add(nuevoCliente);
+            // Añade al cliente si no era editar cliente
+            if (clienteEditar == null) {
+                clientes.add(nuevoCliente);
+            } else {
+                // Sustituye al cliente antiguo (mismo dni) por el editado
+                for (int i = 0; i < clientes.size(); i++) {
+                    if (clientes.get(i).getDni().equals(dni)) {
+                        clientes.set(i, nuevoCliente);
+                        break;
+                    }
+                }
+            }
             gestor.guardarClientes(clientes);
 
             // Mensaje de éxito
-            JOptionPane.showMessageDialog(this, Config.MSG_CLIENTE_CREADO, Config.MSG_TITULO_EXITO,
-                    JOptionPane.INFORMATION_MESSAGE);
+            JOptionPane.showMessageDialog(this,
+                    clienteEditar == null ? Config.MSG_CLIENTE_CREADO : Config.MSG_CLIENTE_ACTUALIZADO,
+                    Config.MSG_TITULO_EXITO, JOptionPane.INFORMATION_MESSAGE);
             dispose();
 
             // ======= MENSAJES DE ERROR ============
@@ -447,14 +516,17 @@ public class FormularioCliente extends javax.swing.JDialog {
                     JOptionPane.ERROR_MESSAGE);
             System.err.println(ex.getMessage());
         } catch (ArchivoCorruptoException exc) {
-             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_CLIENTES_CORRUPTO, Config.MSG_TITULO_ERROR,
+            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_CLIENTES_CORRUPTO, Config.MSG_TITULO_ERROR,
                     JOptionPane.ERROR_MESSAGE);
         }
     }// GEN-LAST:event_btnCrearGuardarActionPerformed
 
+    // BOTÓN PARA CANCELAR EL FORMULARIO
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
-        int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de cancelar? no se creará el cliente",
-                "Confirmación", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                clienteEditar == null ? Config.MSG_CANCELAR_CREAR
+                        : Config.MSG_CANCELAR_EDITAR,
+                Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (respuesta == JOptionPane.YES_OPTION) {
             dispose();
         }

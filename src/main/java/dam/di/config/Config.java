@@ -55,6 +55,8 @@ public class Config {
     public static final String MSG_CLIENTE_NO_SELECCIONADO = "Marca la casilla de un cliente de la tabla para ver su detalle";
     public static final String MSG_CLIENTE_NO_ENCONTRADO = "No se ha encontrado al cliente";
     public static final String MSG_ERROR_ENCONTRAR_CLIENTE = "Hubo un ERROR al encontrar al cliente";
+    public static final String MSG_CANCELAR_EDITAR = "¿Seguro que quieres cancelar? No se guardarán los cambios del cliente";
+    public static final String MSG_CANCELAR_CREAR = "¿Seguro que quieres cancelar? No se registrará al cliente";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";

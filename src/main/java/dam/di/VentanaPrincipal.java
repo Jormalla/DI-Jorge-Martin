@@ -517,6 +517,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                 return;
             }
             new DetalleCliente(this, true, seleccionado).setVisible(true);
+            // Recarga la tabla por si se ha editado el cliente
+            clientes = gestor.cargarClientes();
+            filtrarClientes();
         } catch (IOException | ArchivoCorruptoException | ValorNoValidoException e) {
             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_ENCONTRAR_CLIENTE,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
