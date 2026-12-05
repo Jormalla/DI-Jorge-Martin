@@ -516,7 +516,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
                         Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
                 return;
             }
-            new DetalleCliente(this, true).setVisible(true);
+            new DetalleCliente(this, true, seleccionado).setVisible(true);
         } catch (IOException | ArchivoCorruptoException | ValorNoValidoException e) {
             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_ENCONTRAR_CLIENTE,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
