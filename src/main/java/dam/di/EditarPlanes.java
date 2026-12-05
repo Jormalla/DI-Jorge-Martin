@@ -4,13 +4,29 @@
  */
 package dam.di;
 
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.JOptionPane;
+
+import dam.di.config.Config;
+import dam.di.disenios.Componentes;
+import dam.di.exceptions.ArchivoCorruptoException;
+
 /**
  *
  * @author A
  */
 public class EditarPlanes extends javax.swing.JDialog {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(EditarPlanes.class.getName());
+
+    private static final java.util.logging.Logger logger = java.util.logging.Logger
+            .getLogger(EditarPlanes.class.getName());
 
     /**
      * Creates new form EditarPlanes
@@ -18,6 +34,91 @@ public class EditarPlanes extends javax.swing.JDialog {
     public EditarPlanes(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        Componentes.aplicarTema(this);
+        cargarPlanes();
+    }
+
+    /**
+     * Método que carga los planes económicos
+     */
+    public void cargarPlanes() {
+        Path archivo = Config.RUTA_PLANES;
+        try {
+            // Comprueba si existe la ruta - la crea si no
+            if (!Files.exists(archivo) || !Files.isRegularFile(archivo)) {
+                Files.createDirectories(archivo.getParent());
+                Files.createFile(archivo);
+                // Escribe la cabecera en el csv
+                List<String> lineas = new ArrayList<>();
+                lineas.add(Config.CABECERA_PLANES);
+                lineas.add(String.valueOf(Config.PRECIO_DIARIO_DEFAULT) + ";"
+                        + String.valueOf(Config.PRECIO_SEMANAL_DEFAULT) + ";" +
+                        String.valueOf(Config.PRECIO_SEMANAL_DEFAULT));
+                Files.write(archivo, lineas, StandardCharsets.UTF_8);
+            }
+
+            // Lee el csv
+            List<String> texto = Files.readAllLines(archivo, StandardCharsets.UTF_8);
+
+            // ERROR - El archivo existe pero está completamente vacío (no tiene ni
+            // cabecera)
+            if (texto.isEmpty()) {
+                throw new ArchivoCorruptoException("Error al cargar planes.csv: El archivo está vacío");
+            }
+
+            String[] CABECERA = texto.get(0).split(";", -1);
+            // ERROR - No tiene la cabecera esperada
+            if (CABECERA.length != Config.NUM_COLUMNAS_PLANES) {
+                throw new ArchivoCorruptoException("Error al cargar planes.csv: No tiene la cabecera esperada");
+            }
+
+            if (texto.size() > Config.MAX_FILAS_PLANES) {
+                throw new ArchivoCorruptoException(
+                        "Error al cargar planes.csv: El archivo contiene filas innecesarias");
+            }
+
+            // Comienza a ver el contenido del csv
+            String[] columnas;
+            // Recorre el resto del csv
+            for (int i = 1; i < Config.MAX_FILAS_PLANES; i++) {
+                columnas = texto.get(i).split(";", -1);
+                // Comprueba que tenga el número de columnas esperado - Si no, es que está vacío
+                // y escribe el contenido default
+                if (columnas.length != Config.NUM_COLUMNAS_PLANES) {
+                    List<String> lineas = new ArrayList<>();
+                    lineas.add(Config.CABECERA_PLANES);
+                    lineas.add(String.valueOf(Config.PRECIO_DIARIO_DEFAULT) + ";"
+                            + String.valueOf(Config.PRECIO_SEMANAL_DEFAULT) + ";" +
+                            String.valueOf(Config.PRECIO_SEMANAL_DEFAULT));
+                    Files.write(archivo, lineas, StandardCharsets.UTF_8);
+                } else {
+
+                    // Para comprobar que sean números double - si no, van a la exception
+                    for (String columna : columnas) {
+                        Double.parseDouble(columna.trim());
+                    }
+
+                    // Pone en los textField el plan que había
+                    tfPlanDiario.setText(columnas[0]);
+                    tfPlanSemanal.setText(columnas[1]);
+                    tfPlanMensual.setText(columnas[2]);
+                }
+            }
+
+            // EXCEPTIONS
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al cargar planes.csv: Uno o mas planes poseen valores no numéricos",
+                    Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+        } catch (ArchivoCorruptoException ex) {
+            JOptionPane.showMessageDialog(this,
+                    ex.getMessage(),
+                    Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+        } catch (IOException exc) {
+            JOptionPane.showMessageDialog(this,
+                    "Error al cargar planes.csv: Revisa los permisos de la aplicación y los archivos",
+                    Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     /**
@@ -26,7 +127,8 @@ public class EditarPlanes extends javax.swing.JDialog {
      * regenerated by the Form Editor.
      */
     @SuppressWarnings("unchecked")
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         zonaTitulo = new javax.swing.JPanel();
@@ -98,26 +200,30 @@ public class EditarPlanes extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void tfPlanDiarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tfPlanDiarioActionPerformed
+    private void tfPlanDiarioActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_tfPlanDiarioActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tfPlanDiarioActionPerformed
+    }// GEN-LAST:event_tfPlanDiarioActionPerformed
 
-    private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarActionPerformed
+    private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCerrarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnCerrarActionPerformed
+    }// GEN-LAST:event_btnCerrarActionPerformed
 
-    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_btnGuardarActionPerformed
+    }// GEN-LAST:event_btnGuardarActionPerformed
 
     /**
      * @param args the command line arguments
      */
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+        // <editor-fold defaultstate="collapsed" desc=" Look and feel setting code
+        // (optional) ">
+        /*
+         * If Nimbus (introduced in Java SE 6) is not available, stay with the default
+         * look and feel.
+         * For details see
+         * http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
@@ -129,7 +235,7 @@ public class EditarPlanes extends javax.swing.JDialog {
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
         }
-        //</editor-fold>
+        // </editor-fold>
 
         /* Create and display the dialog */
         java.awt.EventQueue.invokeLater(new Runnable() {

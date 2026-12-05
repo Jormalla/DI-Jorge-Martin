@@ -71,6 +71,9 @@ public class Config {
     public static final double PRECIO_DIARIO_DEFAULT = 5.50;
     public static final double PRECIO_SEMANAL_DEFAULT = 12;
     public static final double PRECIO_MENSUAL_DEFAULT = 24.90;
+    public static final String CABECERA_PLANES = "DIARIO;SEMANAL;MENSUAL";
+    public static final int NUM_COLUMNAS_PLANES = CABECERA_PLANES.trim().split(";").length;
+    public static final int MAX_FILAS_PLANES = 2;
 
     // =========== TABLA ============ //
     public static final int COL_EDITAR = 6;
