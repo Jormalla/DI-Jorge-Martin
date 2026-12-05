@@ -2,6 +2,7 @@ package dam.di.disenios;
 
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import javax.swing.UIManager;
 import javax.swing.border.Border;
 import javax.swing.border.CompoundBorder;
 import javax.swing.border.TitledBorder;
@@ -101,26 +102,26 @@ public class Componentes {
     }
 
     /**
-     * Método para aplicar un borde neon. Se usará en los focus de elementos
-     * textfield y passwordfield
+     * Método que aplica un borde que simula un neon, se aplicará en los focus de
+     * los passwordfield y textfield
      * 
-     * @param original insets del componente original
-     * @return devuelve un borde neon (que simula un neon)
+     * @param original borde original del componente
+     * @param campo    componente al que aplicar el borde
+     * @return devuelve el borde neon
      */
-    private static Border crearBordeNeon(Insets original) {
+    private static Border crearBordeNeon(Border original, Component campo) {
         Color neon = Color.decode(ColorDisenio.AZUL_NEON);
-        Color halo = new Color(neon.getRed(), neon.getGreen(), neon.getBlue(), 90);
+        Insets insets = original.getBorderInsets(campo);
+        // Guardo 2 o 0 en la variable medidasBorde, según si el tema es Nimbus o no
+        int medidasBorde = "Nimbus".equals(UIManager.getLookAndFeel().getName()) ? 2 : 0;
+        // Mismos insets totales que el borde original para que el campo no cambia de
+        // tamaño
         return BorderFactory.createCompoundBorder(
-                BorderFactory.createEmptyBorder(2, 2, 2, 2),
+                BorderFactory.createEmptyBorder(medidasBorde, medidasBorde, medidasBorde, medidasBorde),
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(neon, 1),
-                        BorderFactory.createCompoundBorder(
-                                BorderFactory.createLineBorder(halo, 2),
-                                BorderFactory.createEmptyBorder(
-                                        Math.max(0, original.top - 5),
-                                        Math.max(0, original.left - 5),
-                                        Math.max(0, original.bottom - 5),
-                                        Math.max(0, original.right - 5)))));
+                        BorderFactory.createEmptyBorder(insets.top - medidasBorde - 1, insets.left - medidasBorde - 1,
+                                insets.bottom - medidasBorde - 1, insets.right - medidasBorde - 1)));
     }
 
     /**
@@ -157,7 +158,7 @@ public class Componentes {
                     CAMPO.putClientProperty("temaFocus", Boolean.TRUE);
 
                     final Border BORDE_ORIGINAL = CAMPO.getBorder();
-                    final Border BORDE_NEON = crearBordeNeon(BORDE_ORIGINAL.getBorderInsets(CAMPO));
+                    final Border BORDE_NEON = crearBordeNeon(BORDE_ORIGINAL, CAMPO);
 
                     CAMPO.addFocusListener(new java.awt.event.FocusAdapter() {
                         @Override
