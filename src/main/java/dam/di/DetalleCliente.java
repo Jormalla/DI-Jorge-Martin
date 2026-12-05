@@ -4,6 +4,11 @@
  */
 package dam.di;
 
+import java.awt.Image;
+
+import javax.swing.ImageIcon;
+
+import dam.di.disenios.Componentes;
 import dam.di.entidades.Cliente;
 
 /**
@@ -37,6 +42,15 @@ public class DetalleCliente extends javax.swing.JDialog {
         lbActivo.setText(cliente.isActivo() ? "Sí" : "No");
         lbIban.setText(cliente.getIban() == null ? "" : cliente.getIban());
         zonaIban.setVisible(cliente.getIban() != null);
+
+        // Foto del cliente, escalada al tamaño del label
+        lbFoto.setText("");
+        ImageIcon foto = new ImageIcon(cliente.getRutaFoto().toAbsolutePath().toString());
+        lbFoto.setIcon(new ImageIcon(
+                foto.getImage().getScaledInstance(lbFoto.getWidth(), lbFoto.getHeight(), Image.SCALE_SMOOTH)));
+
+        // Aplico el tema
+        Componentes.aplicarTema(this);
     }
 
     /**
