@@ -32,6 +32,7 @@ import dam.di.gestores.GestorSesion;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 
@@ -487,12 +488,40 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         GestorSesion.salirDelPrograma(this);
     }// GEN-LAST:event_salirSubMenuActionPerformed
 
-    private void detalleClienteSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_detalleClienteSubMenuActionPerformed
-        JOptionPane.showMessageDialog(
-                this,
-                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
-                "PRÓXIMAMENTE",
-                JOptionPane.INFORMATION_MESSAGE);
+    // SUB MENU DEL DETALLE DEL CLIENTE
+    private void detalleClienteSubMenuActionPerformed(ActionEvent evt) {// GEN-FIRST:event_detalleClienteSubMenuActionPerformed
+        DefaultTableModel datosTabla = (DefaultTableModel) tablaClientes.getModel();
+        // Busca la fila con la casilla marcada y guarda su dni
+        String dniSeleccionado = null;
+        for (int i = 0; i < datosTabla.getRowCount(); i++) {
+            if ((boolean) datosTabla.getValueAt(i, Config.COL_EDITAR)) {
+                dniSeleccionado = (String) datosTabla.getValueAt(i, Config.COL_DNI);
+                break;
+            }
+        }
+
+        // No hay ninguna casilla marcada
+        if (dniSeleccionado == null) {
+            JOptionPane.showMessageDialog(this,
+                    Config.MSG_CLIENTE_NO_SELECCIONADO,
+                    Config.MSG_TITULO_ERROR, JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Comprueba que el cliente este seleccionado
+        try {
+            Cliente seleccionado = gestor.buscarCliente(dniSeleccionado);
+            if (seleccionado == null) {
+                JOptionPane.showMessageDialog(this, Config.MSG_CLIENTE_NO_ENCONTRADO,
+                        Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            // Prueba temporal
+            JOptionPane.showMessageDialog(this, "Seleccionado: " + seleccionado.getNombre());
+        } catch (IOException | ArchivoCorruptoException | ValorNoValidoException e) {
+            JOptionPane.showMessageDialog(this, Config.MSG_ERROR_ENCONTRAR_CLIENTE,
+                    Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+        }
     }// GEN-LAST:event_detalleClienteSubMenuActionPerformed
 
     private void nuevoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_nuevoSubMenuActionPerformed

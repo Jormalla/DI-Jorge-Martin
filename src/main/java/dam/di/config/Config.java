@@ -52,6 +52,9 @@ public class Config {
     public static final String MSG_ERROR_CLIENTES_CORRUPTO = "Hubo un fallo al cargar los clientes. Revisa clientes.csv";
     public static final String MSG_CLIENTE_CREADO = "El cliente se ha creado con éxito";
     public static final String MSG_CLIENTE_ACTUALIZADO = "El cliente se ha actualizado con éxito";
+    public static final String MSG_CLIENTE_NO_SELECCIONADO = "Marca la casilla de un cliente de la tabla para ver su detalle";
+    public static final String MSG_CLIENTE_NO_ENCONTRADO = "No se ha encontrado al cliente";
+    public static final String MSG_ERROR_ENCONTRAR_CLIENTE = "Hubo un ERROR al encontrar al cliente";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";
