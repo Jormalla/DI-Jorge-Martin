@@ -56,7 +56,7 @@ public class EditarPlanes extends javax.swing.JDialog {
                 lineas.add(Config.CABECERA_PLANES);
                 lineas.add(String.valueOf(Config.PRECIO_DIARIO_DEFAULT) + ";"
                         + String.valueOf(Config.PRECIO_SEMANAL_DEFAULT) + ";" +
-                        String.valueOf(Config.PRECIO_SEMANAL_DEFAULT));
+                        String.valueOf(Config.PRECIO_MENSUAL_DEFAULT));
                 Files.write(archivo, lineas, StandardCharsets.UTF_8);
             }
 
@@ -92,7 +92,7 @@ public class EditarPlanes extends javax.swing.JDialog {
                     lineas.add(Config.CABECERA_PLANES);
                     lineas.add(String.valueOf(Config.PRECIO_DIARIO_DEFAULT) + ";"
                             + String.valueOf(Config.PRECIO_SEMANAL_DEFAULT) + ";" +
-                            String.valueOf(Config.PRECIO_SEMANAL_DEFAULT));
+                            String.valueOf(Config.PRECIO_MENSUAL_DEFAULT));
                     Files.write(archivo, lineas, StandardCharsets.UTF_8);
                 } else {
 
