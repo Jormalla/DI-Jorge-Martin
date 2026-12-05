@@ -95,7 +95,10 @@ public class EditarPlanes extends javax.swing.JDialog {
 
                     // Para comprobar que sean números double - si no, van a la exception
                     for (String columna : columnas) {
-                        Double.parseDouble(columna.trim());
+                        if (Double.parseDouble(columna.trim()) < 0) {
+                            throw new ArchivoCorruptoException(
+                                    "Error al cargar planes.csv: Uno o más datos tienen valor negativo");
+                        }
                     }
 
                     // Pone en los textField el plan que había
@@ -110,14 +113,17 @@ public class EditarPlanes extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this,
                     "Error al cargar planes.csv: Uno o mas planes poseen valores no numéricos",
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+            dispose();
         } catch (ArchivoCorruptoException ex) {
             JOptionPane.showMessageDialog(this,
                     ex.getMessage(),
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+            dispose();
         } catch (IOException exc) {
             JOptionPane.showMessageDialog(this,
-                    "Error al cargar planes.csv: Revisa los permisos de la aplicación y los archivos",
+                    Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+            dispose();
         }
     }
 
@@ -205,11 +211,45 @@ public class EditarPlanes extends javax.swing.JDialog {
     }// GEN-LAST:event_tfPlanDiarioActionPerformed
 
     private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCerrarActionPerformed
-        // TODO add your handling code here:
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                Config.MSG_CERRAR_PLANES,
+                Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            dispose();
+        }
     }// GEN-LAST:event_btnCerrarActionPerformed
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnGuardarActionPerformed
-        // TODO add your handling code here:
+        try {
+            if (Double.parseDouble(tfPlanDiario.getText()) < 0) {
+                throw new NumberFormatException();
+            }
+            if (Double.parseDouble(tfPlanSemanal.getText()) < 0) {
+                throw new NumberFormatException();
+            }
+            if (Double.parseDouble(tfPlanMensual.getText()) < 0) {
+                throw new NumberFormatException();
+            }
+
+            Path archivo = Config.RUTA_PLANES;
+            // Escribe la cabecera en el csv
+            List<String> lineas = new ArrayList<>();
+            lineas.add(Config.CABECERA_PLANES);
+            lineas.add(tfPlanDiario.getText() + ";"
+                    + tfPlanSemanal.getText() + ";" +
+                    tfPlanMensual.getText());
+            Files.write(archivo, lineas, StandardCharsets.UTF_8);
+
+            // Exception
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this,
+                    "Los valores deben ser numéricos y no negativos",
+                    Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+        } catch (IOException ex) {
+            JOptionPane.showMessageDialog(this,
+                    Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
+                    Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+        }
     }// GEN-LAST:event_btnGuardarActionPerformed
 
     /**

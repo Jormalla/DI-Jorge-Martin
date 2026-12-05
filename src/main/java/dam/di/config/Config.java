@@ -58,6 +58,7 @@ public class Config {
     public static final String MSG_ERROR_ENCONTRAR_CLIENTE = "Hubo un ERROR al encontrar al cliente";
     public static final String MSG_CANCELAR_EDITAR = "¿Seguro que quieres cancelar? No se guardarán los cambios del cliente";
     public static final String MSG_CANCELAR_CREAR = "¿Seguro que quieres cancelar? No se registrará al cliente";
+    public static final String MSG_CERRAR_PLANES = "¿Seguro que quieres cerrar? No se guardarán los cambios que hayas hecho";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";
