@@ -16,6 +16,7 @@ import java.util.List;
 import javax.swing.JOptionPane;
 
 import dam.di.config.Config;
+import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.exceptions.ArchivoCorruptoException;
 
@@ -34,7 +35,9 @@ public class EditarPlanes extends javax.swing.JDialog {
     public EditarPlanes(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        setLocationRelativeTo(null);
         Componentes.aplicarTema(this);
+        btnCerrar.setBackground(java.awt.Color.decode(ColorDisenio.GRIS));
         cargarPlanes();
     }
 

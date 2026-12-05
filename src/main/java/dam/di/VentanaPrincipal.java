@@ -542,12 +542,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
     }// GEN-LAST:event_nuevoSubMenuActionPerformed
 
+    // SUB MENU DE PLANES
     private void planesSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_planesSubMenuActionPerformed
-        JOptionPane.showMessageDialog(
-                this,
-                "Esta funcionalidad aún se encuentra en desarrollo y no está disponible por el momento.",
-                "PRÓXIMAMENTE",
-                JOptionPane.INFORMATION_MESSAGE);
+        new EditarPlanes(this, true).setVisible(true);
     }// GEN-LAST:event_planesSubMenuActionPerformed
 
     private void estadisticasSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_jMenuItem1ActionPerformed
