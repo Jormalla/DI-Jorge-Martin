@@ -17,7 +17,7 @@
 
 ### Hito 2
 
-- Reto 1: Terminado. Reto 2: Pendiente
+- Reto 1: Terminado. Reto 2: Terminado, Reto 3: Terminado, Reto 4: Terminado, Reto 5: Terminado
 
 ### Hito 3
 
