@@ -105,19 +105,20 @@ public class Componentes {
      * 
      * @return devuelve un borde neon
      */
+    // 1) La firma: ahora recibe los insets del borde original
     private static Border crearBordeNeon(Insets original) {
         Color neon = Color.decode(ColorDisenio.AZUL_NEON);
         Color halo = new Color(neon.getRed(), neon.getGreen(), neon.getBlue(), 90);
-        // las dos líneas ocupan 3 px por lado; el resto lo rellena el espacio vacío
-        int arriba = Math.max(0, original.top - 3);
-        int izquierda = Math.max(0, original.left - 3);
-        int abajo = Math.max(0, original.bottom - 3);
-        int derecha = Math.max(0, original.right - 3);
         return BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(halo, 2),
                 BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(neon, 1),
-                        BorderFactory.createEmptyBorder(arriba, izquierda, abajo, derecha)));
+                        // 2) El hueco interior ya no es (2, 6, 2, 6): se calcula
+                        BorderFactory.createEmptyBorder(
+                                Math.max(0, original.top - 3),
+                                Math.max(0, original.left - 3),
+                                Math.max(0, original.bottom - 3),
+                                Math.max(0, original.right - 3))));
     }
 
     /**
