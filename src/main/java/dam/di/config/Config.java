@@ -21,6 +21,7 @@ public class Config {
     // ============ RUTAS ============ //
     public static final Path RUTA_BBDD_TRABAJADORES = Path.of("datos", "trabajadores.dat");
     public static final Path RUTA_BBDD_CLIENTES = Path.of("datos", "clientes.csv");
+    public static final Path RUTA_PLANES = Path.of("datos", "planes.csv");
     public static final Path RUTA_LOGS_REGISTROS = Path.of("logs", "registros.log");
     public static final Path RUTA_LOGS_ERRORES = Path.of("logs", "error.log");
     public static final Path RUTA_FOTOS_CLIENTES = Path.of("src", "img", "Fotos_clientes");
@@ -67,6 +68,9 @@ public class Config {
     public static final String DIARIO = "DIARIO";
     public static final String SEMANAL = "SEMANAL";
     public static final String MENSUAL = "MENSUAL";
+    public static final double PRECIO_DIARIO_DEFAULT = 5.50;
+    public static final double PRECIO_SEMANAL_DEFAULT = 12;
+    public static final double PRECIO_MENSUAL_DEFAULT = 24.90;
 
     // =========== TABLA ============ //
     public static final int COL_EDITAR = 6;
