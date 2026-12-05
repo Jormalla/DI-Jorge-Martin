@@ -243,6 +243,12 @@ public class EditarPlanes extends javax.swing.JDialog {
                     tfPlanMensual.getText());
             Files.write(archivo, lineas, StandardCharsets.UTF_8);
 
+            // MENSAJE DE GUARDADO CORRECTAMENTE
+            JOptionPane.showMessageDialog(this,
+                    Config.MSG_PLANES_GUARDADOS,
+                    Config.MSG_TITULO_EXITO, JOptionPane.INFORMATION_MESSAGE);
+            dispose();
+
             // Exception
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(this,
