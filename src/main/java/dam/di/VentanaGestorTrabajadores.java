@@ -11,6 +11,7 @@ import javax.swing.DefaultListModel;
 import javax.swing.JOptionPane;
 
 import dam.di.config.Config;
+import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.entidades.Trabajador;
 import dam.di.exceptions.ArchivoCorruptoException;
@@ -36,7 +37,9 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
         initComponents();
         setLocationRelativeTo(null);
         contenidoLista.setModel(modeloLista);
+        // DISEÑOS
         Componentes.aplicarTema(this);
+        lbTitulo.setForeground(java.awt.Color.decode(ColorDisenio.BLANCO));
         try {
             actualizarLista();
 
@@ -93,13 +96,17 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("STEM-GYM Gestor de trabajadores");
+        setPreferredSize(new java.awt.Dimension(320, 400));
         setResizable(false);
 
-        listaPanel.setLayout(new java.awt.BorderLayout());
+        listaPanel.setLayout(new java.awt.GridLayout(1, 1));
 
+        scrollTrabajadores.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 30, 1, 30));
+
+        contenidoLista.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         scrollTrabajadores.setViewportView(contenidoLista);
 
-        listaPanel.add(scrollTrabajadores, java.awt.BorderLayout.CENTER);
+        listaPanel.add(scrollTrabajadores);
 
         getContentPane().add(listaPanel, java.awt.BorderLayout.CENTER);
 
