@@ -23,6 +23,7 @@ import dam.di.config.Config;
 import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.entidades.Cliente;
+import dam.di.entidades.Trabajador;
 import dam.di.enums.Plan;
 import dam.di.exceptions.ArchivoCorruptoException;
 import dam.di.exceptions.ValorNoValidoException;
@@ -48,6 +49,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private List<Cliente> clientes = new ArrayList<>();
     private GestorClientes gestor = new GestorClientes();
     private int filaPulsada = -1;
+    private Trabajador trabajador;
 
     /**
      * Creates new form VentanaPrincipal
@@ -130,6 +132,14 @@ public class VentanaPrincipal extends javax.swing.JFrame {
             System.exit(0);
         }
 
+    }
+
+    // Segundo constructor para cargar al trabajador de la sesión
+    public VentanaPrincipal(Trabajador trabajador){
+        this();
+        this.trabajador = trabajador;
+        // Oculto el menú si el trabajador no es jefe
+        jefeMenu.setVisible(this.trabajador.isJefe());
     }
 
     /**
@@ -312,12 +322,12 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ingresosMenu = new javax.swing.JMenu();
         planesSubMenu = new javax.swing.JMenuItem();
         estadisticasSubMenu = new javax.swing.JMenuItem();
+        jefeMenu = new javax.swing.JMenu();
         ayudaMenu = new javax.swing.JMenu();
         infoSubMenu = new javax.swing.JMenuItem();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("STEM - GYM - Ventana principal");
-        setPreferredSize(new java.awt.Dimension(1000, 700));
 
         zonaTabla.setLayout(new java.awt.BorderLayout());
 
@@ -449,6 +459,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         ingresosMenu.add(estadisticasSubMenu);
 
         barraMenu.add(ingresosMenu);
+
+        jefeMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
+        jefeMenu.setText("Trabajadores");
+        jefeMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        barraMenu.add(jefeMenu);
 
         ayudaMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 20, 1, 20));
         ayudaMenu.setText("Ayuda");
@@ -604,6 +619,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenuItem infoSubMenu;
     private javax.swing.JMenu ingresosMenu;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JMenu jefeMenu;
     private javax.swing.JMenuItem nuevoSubMenu;
     private javax.swing.JMenuItem planesSubMenu;
     private javax.swing.JMenu programaMenu;

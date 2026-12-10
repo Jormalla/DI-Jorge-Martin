@@ -199,7 +199,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                                                 JOptionPane.WARNING_MESSAGE);
                                 // CONTRASENIA Y USUARIO CORRECTOS
                         } else if (gestor.credencialesCorrectas(usuario, contraseniaIngresada)) {
-                                new VentanaPrincipal().setVisible(true); // abre la principal
+                                new VentanaPrincipal(gestor.buscarTrabajador(usuario)).setVisible(true); // abre la principal
                                 dispose(); // La cierra
                                 // DATOS INCORRECTOS
                         } else if (intentos < Config.MAX_INTENTOS_CONTRASENIA) {
