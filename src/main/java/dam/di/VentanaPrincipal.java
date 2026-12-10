@@ -323,7 +323,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         planesSubMenu = new javax.swing.JMenuItem();
         estadisticasSubMenu = new javax.swing.JMenuItem();
         jefeMenu = new javax.swing.JMenu();
-        jMenuItem1 = new javax.swing.JMenuItem();
+        gestionarTrabajadoresSubMenu = new javax.swing.JMenuItem();
         ayudaMenu = new javax.swing.JMenu();
         infoSubMenu = new javax.swing.JMenuItem();
 
@@ -465,10 +465,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jefeMenu.setText("Trabajadores");
         jefeMenu.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
 
-        jMenuItem1.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_DOWN_MASK));
-        jMenuItem1.setText("Gestionar");
-        jMenuItem1.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
-        jefeMenu.add(jMenuItem1);
+        gestionarTrabajadoresSubMenu.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_G, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        gestionarTrabajadoresSubMenu.setText("Gestionar");
+        gestionarTrabajadoresSubMenu.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        gestionarTrabajadoresSubMenu.addActionListener(this::gestionarTrabajadoresSubMenuActionPerformed);
+        jefeMenu.add(gestionarTrabajadoresSubMenu);
 
         barraMenu.add(jefeMenu);
 
@@ -487,6 +488,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    // ============ GESTIÓN DE TRABAJADORES ============= // 
+    private void gestionarTrabajadoresSubMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_gestionarTrabajadoresSubMenuActionPerformed
+        new VentanaGestorTrabajadores(this, true).setVisible(true);
+    }//GEN-LAST:event_gestionarTrabajadoresSubMenuActionPerformed
 
     private void infoSubMenuActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_infoSubMenuActionPerformed
         JOptionPane.showMessageDialog(this,
@@ -623,9 +629,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu clienteMenu;
     private javax.swing.JMenuItem detalleClienteSubMenu;
     private javax.swing.JMenuItem estadisticasSubMenu;
+    private javax.swing.JMenuItem gestionarTrabajadoresSubMenu;
     private javax.swing.JMenuItem infoSubMenu;
     private javax.swing.JMenu ingresosMenu;
-    private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JMenu jefeMenu;
     private javax.swing.JMenuItem nuevoSubMenu;
