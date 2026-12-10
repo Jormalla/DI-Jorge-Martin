@@ -97,7 +97,8 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         listaPanel = new javax.swing.JPanel();
@@ -172,13 +173,19 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
                 if (trabajadorSeleccionado.isJefe()) {
                     JOptionPane.showMessageDialog(this, Config.MSG_ERROR_TRABAJADOR_JEFE,
                             Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
-                // No es un jefe - lo elimina
+                    // No es un jefe - lo elimina - PREGUNTANDO ANTES
                 } else {
-                    trabajadores.remove(trabajadorSeleccionado);
-                    gestor.guardarTrabajadores(trabajadores);
-                    actualizarLista();
-                    JOptionPane.showMessageDialog(this, "El trabajador " + trabajadorSeleccionado.getUsuario() + " ha sido eliminado con éxito",
-                            Config.MSG_TITULO_ERROR, JOptionPane.INFORMATION_MESSAGE);
+                    int respuesta = JOptionPane.showConfirmDialog(this,
+                            "¿Estás seguro de eliminar a " + trabajadorSeleccionado.getUsuario() + " ?",
+                            Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+                    if (respuesta == JOptionPane.YES_OPTION) {
+                        trabajadores.remove(trabajadorSeleccionado);
+                        gestor.guardarTrabajadores(trabajadores);
+                        actualizarLista();
+                        JOptionPane.showMessageDialog(this,
+                                "El trabajador " + trabajadorSeleccionado.getUsuario() + " ha sido eliminado con éxito",
+                                Config.MSG_TITULO_ERROR, JOptionPane.INFORMATION_MESSAGE);
+                    }
                 }
             } catch (IOException e) {
                 JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
