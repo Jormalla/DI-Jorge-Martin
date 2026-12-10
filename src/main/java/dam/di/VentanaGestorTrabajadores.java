@@ -166,8 +166,7 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
             lanzarMensajeSeleccionarTrabajador();
         } else {
             try {
-                String nombreTrabajadorSeleccionado = contenidoLista.getSelectedValue();
-                Trabajador trabajadorSeleccionado = gestor.buscarTrabajador(nombreTrabajadorSeleccionado);
+                Trabajador trabajadorSeleccionado = trabajadores.get(contenidoLista.getSelectedIndex());
 
                 // Es un jefe - rechaza eliminarlo
                 if (trabajadorSeleccionado.isJefe()) {
@@ -195,8 +194,9 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
         }
     }// GEN-LAST:event_btnEliminarActionPerformed
 
+    // ======= Cierra la ventana =========
     private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCerrarActionPerformed
-        // TODO add your handling code here:
+        dispose();
     }// GEN-LAST:event_btnCerrarActionPerformed
 
     /**
