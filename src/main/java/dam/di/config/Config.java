@@ -60,6 +60,8 @@ public class Config {
     public static final String MSG_CANCELAR_CREAR = "¿Seguro que quieres cancelar? No se registrará al cliente";
     public static final String MSG_CERRAR_PLANES = "¿Seguro que quieres cerrar? No se guardarán los cambios que hayas hecho";
     public static final String MSG_PLANES_GUARDADOS = "Se han actualizado los planes correctamente";
+    public static final String MSG_DEBES_SELECCIONAR_UN_TRABAJADOR = "Debes seleccionar un trabajador";
+     public static final String MSG_ERROR_TRABAJADOR_JEFE = "Este trabajador es un jefe, no puedes eliminarlo";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";
