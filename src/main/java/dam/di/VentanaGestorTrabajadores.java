@@ -54,12 +54,10 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
             System.err.println(e.getMessage());
-            System.exit(0);
         } catch (ArchivoCorruptoException ex) {
             JOptionPane.showMessageDialog(this, Config.MSG_TRABAJADORES_CORRUPTO,
                     Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
             System.err.println(ex.getMessage());
-            System.exit(0);
         }
 
     }
@@ -98,7 +96,8 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated
+    // Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         listaPanel = new javax.swing.JPanel();
@@ -160,9 +159,20 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnEditarActionPerformed
         if (contenidoLista.getSelectedIndex() == -1) {
             lanzarMensajeSeleccionarTrabajador();
-        } else{
+        } else {
             Trabajador trabajadorSeleccionado = trabajadores.get(contenidoLista.getSelectedIndex());
             new VentanaFormularioTrabajadorEditar(this, true, trabajadorSeleccionado).setVisible(true);
+            try {
+                actualizarLista();
+            } catch (IOException e) {
+                JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
+                        Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+                System.err.println(e.getMessage());
+            } catch (ArchivoCorruptoException ex) {
+                JOptionPane.showMessageDialog(this, Config.MSG_TRABAJADORES_CORRUPTO,
+                        Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
+                System.err.println(ex.getMessage());
+            }
         }
     }// GEN-LAST:event_btnEditarActionPerformed
 

@@ -217,7 +217,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
     // =========== CANCELAR ============
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnCancelarActionPerformed
         int respuesta = JOptionPane.showConfirmDialog(this, "¿Estás seguro de cancelar? no se creará el usuario",
-                "Confirmación", JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
+                Config.MSG_TITULO_CONFIRMAR, JOptionPane.YES_NO_OPTION, JOptionPane.QUESTION_MESSAGE);
         if (respuesta == JOptionPane.YES_OPTION) {
             new VentanaInicioSesion().setVisible(true);
             dispose();

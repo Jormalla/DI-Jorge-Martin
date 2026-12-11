@@ -62,6 +62,8 @@ public class Config {
     public static final String MSG_PLANES_GUARDADOS = "Se han actualizado los planes correctamente";
     public static final String MSG_DEBES_SELECCIONAR_UN_TRABAJADOR = "Debes seleccionar un trabajador";
     public static final String MSG_ERROR_TRABAJADOR_JEFE = "Este trabajador es un jefe, no puedes eliminarlo";
+    public static final String MSG_CANCELAR_TRABAJADOR = "¿Seguro que quieres cancelar? No se aplicarán los cambios sobre el trabajador";
+    public static final String MSG_TRABAJADOR_ACTUALIZADO = "El trabajador se ha actualizado con éxito";
 
     // ============ PAGOS ========== //
     public static final String EFECTIVO = "EFECTIVO";
