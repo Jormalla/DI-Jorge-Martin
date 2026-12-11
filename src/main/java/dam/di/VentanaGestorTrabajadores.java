@@ -158,7 +158,12 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnEditarActionPerformed
-        // TODO add your handling code here:
+        if (contenidoLista.getSelectedIndex() == -1) {
+            lanzarMensajeSeleccionarTrabajador();
+        } else{
+            Trabajador trabajadorSeleccionado = trabajadores.get(contenidoLista.getSelectedIndex());
+            new VentanaFormularioTrabajadorEditar(this, true, trabajadorSeleccionado).setVisible(true);
+        }
     }// GEN-LAST:event_btnEditarActionPerformed
 
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_btnEliminarActionPerformed

@@ -4,6 +4,7 @@
  */
 package dam.di;
 
+import dam.di.disenios.ColorDisenio;
 import dam.di.disenios.Componentes;
 import dam.di.entidades.Trabajador;
 
@@ -22,16 +23,23 @@ public class VentanaFormularioTrabajadorEditar extends javax.swing.JDialog {
     public VentanaFormularioTrabajadorEditar(java.awt.Dialog parent, boolean modal, Trabajador trabajador) {
         super(parent, modal);
         this.trabajador = trabajador;
-        cargarDatos();
         initComponents();
+        setLocationRelativeTo(null);
+        cargarDatos();
         Componentes.aplicarTema(this);
+         // CANCELAR - DISEÑO
+        btnCancelar.setBackground(java.awt.Color.decode(ColorDisenio.GRIS));
+        btnCancelar.setForeground(java.awt.Color.decode(ColorDisenio.BLANCO));
     }
 
     /**
      * Método para cargar los datos del trabajador
      */
     public void cargarDatos(){
-        
+        tfTrabajador.setText(trabajador.getUsuario());
+        pwfContrasenia1.setText(trabajador.getContrasenia());
+        pwfContrasenia2.setText(trabajador.getContrasenia());
+        jefeCheckBox.setSelected(trabajador.isJefe());
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -57,7 +65,7 @@ public class VentanaFormularioTrabajadorEditar extends javax.swing.JDialog {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("STEM-GYM Editar trabajador");
-        setPreferredSize(new java.awt.Dimension(300, 250));
+        setPreferredSize(new java.awt.Dimension(300, 270));
         setResizable(false);
 
         zonaBotones.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 1, 1));
