@@ -206,12 +206,10 @@ public class VentanaGestorTrabajadores extends javax.swing.JDialog {
                 JOptionPane.showMessageDialog(this, Config.MSG_ERROR_PERMISOS_DIRECTORIOS,
                         Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
                 System.err.println(e.getMessage());
-                System.exit(0);
             } catch (ArchivoCorruptoException ex) {
                 JOptionPane.showMessageDialog(this, Config.MSG_TRABAJADORES_CORRUPTO,
                         Config.MSG_TITULO_ERROR, JOptionPane.ERROR_MESSAGE);
                 System.err.println(ex.getMessage());
-                System.exit(0);
             }
         }
     }// GEN-LAST:event_btnEliminarActionPerformed
