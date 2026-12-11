@@ -4,6 +4,9 @@
  */
 package dam.di;
 
+import dam.di.disenios.Componentes;
+import dam.di.entidades.Trabajador;
+
 /**
  *
  * @author DAM
@@ -11,15 +14,25 @@ package dam.di;
 public class VentanaFormularioTrabajadorEditar extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaFormularioTrabajadorEditar.class.getName());
+    private Trabajador trabajador;
 
     /**
      * Creates new form VentanaFormularioTrabajadorEditar
      */
-    public VentanaFormularioTrabajadorEditar(java.awt.Frame parent, boolean modal) {
+    public VentanaFormularioTrabajadorEditar(java.awt.Dialog parent, boolean modal, Trabajador trabajador) {
         super(parent, modal);
+        this.trabajador = trabajador;
+        cargarDatos();
         initComponents();
+        Componentes.aplicarTema(this);
     }
 
+    /**
+     * Método para cargar los datos del trabajador
+     */
+    public void cargarDatos(){
+        
+    }
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -54,9 +67,11 @@ public class VentanaFormularioTrabajadorEditar extends javax.swing.JDialog {
         zonaBotones.setLayout(flowLayout1);
 
         btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
         zonaBotones.add(btnCancelar);
 
         btnGuardar.setText("Guardar");
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
         zonaBotones.add(btnGuardar);
 
         getContentPane().add(zonaBotones, java.awt.BorderLayout.CENTER);
@@ -108,6 +123,14 @@ public class VentanaFormularioTrabajadorEditar extends javax.swing.JDialog {
         // TODO add your handling code here:
     }//GEN-LAST:event_pwfContrasenia2ActionPerformed
 
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnCancelarActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -133,7 +156,7 @@ public class VentanaFormularioTrabajadorEditar extends javax.swing.JDialog {
         java.awt.EventQueue.invokeLater(new Runnable() {
             @Override
             public void run() {
-                VentanaFormularioTrabajadorEditar dialog = new VentanaFormularioTrabajadorEditar(new javax.swing.JFrame(), true);
+                VentanaFormularioTrabajadorEditar dialog =new VentanaFormularioTrabajadorEditar(new javax.swing.JDialog(), true, null);
                 dialog.addWindowListener(new java.awt.event.WindowAdapter() {
                     @Override
                     public void windowClosing(java.awt.event.WindowEvent e) {
