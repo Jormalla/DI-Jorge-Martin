@@ -9,6 +9,7 @@ import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.io.IOException;
 
+import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 
@@ -18,6 +19,9 @@ import dam.di.disenios.Componentes;
 import dam.di.exceptions.ArchivoCorruptoException;
 import dam.di.gestores.GestorSesion;
 import dam.di.gestores.GestorTrabajadores;
+
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 /**
  *
@@ -34,6 +38,15 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
          */
         public VentanaInicioSesion() {
                 initComponents();
+
+                // ===== Pregunta antes de cerrar en la x =====
+                setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+                addWindowListener(new WindowAdapter() {
+                        @Override
+                        public void windowClosing(WindowEvent e) {
+                                GestorSesion.salirDelPrograma(VentanaInicioSesion.this);
+                        }
+                });
                 setLocationRelativeTo(null);
                 getRootPane().setDefaultButton(btnIngresar);
 
@@ -199,7 +212,8 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
                                                 JOptionPane.WARNING_MESSAGE);
                                 // CONTRASENIA Y USUARIO CORRECTOS
                         } else if (gestor.credencialesCorrectas(usuario, contraseniaIngresada)) {
-                                new VentanaPrincipal(gestor.buscarTrabajador(usuario)).setVisible(true); // abre la principal
+                                new VentanaPrincipal(gestor.buscarTrabajador(usuario)).setVisible(true); // abre la
+                                                                                                         // principal
                                 dispose(); // La cierra
                                 // DATOS INCORRECTOS
                         } else if (intentos < Config.MAX_INTENTOS_CONTRASENIA) {
