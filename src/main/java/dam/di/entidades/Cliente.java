@@ -167,4 +167,9 @@ public class Cliente {
         this.iban = iban;
     }
 
+    // ========= TO STRING =========== //
+    @Override
+    public String toString() {
+        return getNombre() + " " + getApellidos() + " | DNI: " + getDni() + " | PLAN: " + getPlan();
+    }
 }

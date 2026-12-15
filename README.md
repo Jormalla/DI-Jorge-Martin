@@ -21,4 +21,4 @@
 
 ### Hito 3
 
-- Pendiente.
+- Terminado.
