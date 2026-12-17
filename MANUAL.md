@@ -138,6 +138,8 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 2. Pulsa **Eliminar** en su fila.
 3. Confirma pulsando **Sí**. No se puede deshacer.
 
+![Eliminar cliente](manual/eliminar_cliente.png)
+
 **Resultado:** el cliente y su foto se borran y el contador se actualiza.
 
 ### 5.4. Cambiar los precios de los planes
@@ -146,16 +148,33 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 2. Escribe los precios usando punto para los decimales (por ejemplo, `24.90`).
 3. Pulsa **Guardar**.
 
+![Formulario planes](manual/formulario_planes.png)
+
 **Resultado:** aparece «Se han actualizado los planes correctamente» y se cierra la ventana.
 
 ### 5.5. Crear un Nuevo Trabajador
 
+1. En la pantalla de inicio de sesión, pulsa **Crear**
+2. Introduce el nombre de usuario del trabajador en **Trabajador:** y su contraseña en **Contraseña:** y nuevamente en **Repetir:**
+
+![Creación del trabajador](manual/creacion_trabajador.png)
+
+**Resultado:** aparece «El trabajador se ha creado con éxito» y se cierra la ventana. En caso de que las contraseñas no coincidan te obligará a introducir de nuevo los datos. Si ya existe un trabajador con ese nombre de ususario no te permitirá crearlo.
+
 ### 5.6. Editar o eliminar un trabajador (solo jefes)
 
 1. Abre **Trabajadores > Gestionar** (`Ctrl + G`).
+
+![gestor trabajadores](manual/gestor_trabajadores.png)
+
 2. Selecciona un trabajador de la lista.
 3. Para editarlo, pulsa **Editar**, cambia los datos y pulsa **Guardar**.
+
+![editar trabajador](manual/editar_trabajador.png)
+
 4. Para eliminarlo, pulsa **Eliminar** y confirma. A un jefe no se le puede eliminar.
+
+![eliminar trabajador](manual/eliminar_trabajador.png)
 
 **Resultado:** la lista muestra los cambios.
 
@@ -216,3 +235,9 @@ No. El DNI identifica al cliente. Si está mal, elimina el cliente y vuelve a da
 
 **¿Dónde se guardan los datos?**
 En la carpeta `datos` del proyecto. Las fotos se guardan en `src/img/Fotos_clientes`. Haz copias de seguridad de ambas.
+
+**¿Cómo soluciono el error: <<Error al cargar clientes.csv. El archivo está corrupto o no sigue los parámetros>>?**
+Para varias opciones a realizar desde datos/
+1. Eliminas el archivo clientes.csv (El programa creará uno nuevo, vacío, pero sin problemas).
+2. Sustituye el clientes.csv por un csv con datos correctos, que siga el patrón establecido. Llamalo clientes.csv.
+3. Revisa clientes.csv y verifica que contenga la cabecera "NOMBRE;APELLIDOS;DNI;DOMICILIO;ESTATURA;FOTO;ACTIVO;PENDIENTE;PLAN;PAGO;IBAN", y debajo tenga los datos correctos, si no es así, corrígelos.
