@@ -99,8 +99,16 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 
 ### 4.3. Otras ventanas
 
-- **Detalles del cliente:** muestra la foto y todos los datos. Tiene los botones **Editar** y **Cerrar**.
-- **Planes:** permite cambiar el precio diario, semanal y mensual.
+#### 4.3.1. Detalles del cliente
+![Imagen del cliente en detalle](manual/detalle_cliente.png)
+
+Muestra la foto y todos los datos. Tiene los botones **Editar** y **Cerrar**. Al darle **Editar** se te carga el formulario con los datos del cliente.
+
+![Formulario con datos del cliente cargados](manual/formulario_cliente_cargado.png)
+
+#### 4.3.2. Planes
+
+Permite cambiar el precio diario, semanal y mensual.
 - **Gestor de trabajadores** (solo jefes): lista los trabajadores, con los botones **Editar**, **Eliminar** y **Cerrar**.
 - **Editar trabajador:** permite cambiar el usuario, la contraseña y si es **Jefe**.
 - **Acerca de:** muestra el nombre del programa, la versión y el autor.
