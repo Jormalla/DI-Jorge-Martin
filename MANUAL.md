@@ -127,6 +127,9 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 3. Pulsa **Editar** y cambia los datos.
 4. Pulsa **Guardar**.
 
+![Detalles del cliente](manual/detalle_cliente.png)
+![Detalles del cliente](manual/formulario_cliente_cargado.png)
+
 **Resultado:** aparece «El cliente se ha actualizado con éxito» y el detalle muestra los datos nuevos.
 
 ### 5.3. Eliminar un cliente
