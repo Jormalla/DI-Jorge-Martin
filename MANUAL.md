@@ -53,8 +53,6 @@ Para entrar necesitas un usuario y una contraseña. Para probar la aplicación u
 > **Si te equivocas:** aparece el aviso «El usuario o la contraseña no son correctos.» y se borra la contraseña. Tras 3 intentos fallidos se bloquean los campos y el botón **Entrar**.
 ![Mensaje error de usuario y contraseña](manual/usuario_contrasenia_incorrectos.png)
 
-**Crear un trabajador nuevo:** pulsa **Crear**, escribe el nombre de usuario, escribe la contraseña dos veces y vuelve a pulsar **Crear**. El trabajador se crea sin permisos de jefe.
-
 ## 4. Las ventanas de la aplicación
 
 ### 4.1. Ventana principal
@@ -144,7 +142,11 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 
 **Resultado:** aparece «Se han actualizado los planes correctamente» y se cierra la ventana.
 
-### 5.5. Editar o eliminar un trabajador (solo jefes)
+### 5.5. Crear un trabajador
+
+**Crear un trabajador nuevo:** pulsa **Crear**, escribe el nombre de usuario, escribe la contraseña dos veces y vuelve a pulsar **Crear**. El trabajador se crea sin permisos de jefe.
+
+### 5.6. Editar o eliminar un trabajador (solo jefes)
 
 1. Abre **Trabajadores > Gestionar** (`Ctrl + G`).
 2. Selecciona un trabajador de la lista.
@@ -153,7 +155,7 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 
 **Resultado:** la lista muestra los cambios.
 
-### 5.6. Cerrar sesión
+### 5.7. Cerrar sesión
 
 1. Pulsa **Cerrar Sesión** (`Ctrl + A`).
 2. Confirma pulsando **Sí**.
