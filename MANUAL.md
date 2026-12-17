@@ -99,16 +99,8 @@ El botón **Crear** (o **Guardar**, al editar) guarda los datos. **Cancelar** ci
 
 ### 4.3. Otras ventanas
 
-#### 4.3.1. Detalles del cliente
-![Imagen del cliente en detalle](manual/detalle_cliente.png)
-
-Muestra la foto y todos los datos. Tiene los botones **Editar** y **Cerrar**. Al darle **Editar** se te carga el formulario con los datos del cliente.
-
-![Formulario con datos del cliente cargados](manual/formulario_cliente_cargado.png)
-
-#### 4.3.2. Planes
-
-Permite cambiar el precio diario, semanal y mensual.
+- **Detalles del cliente:** muestra la foto y todos los datos. Tiene los botones **Editar** y **Cerrar**.
+- **Planes:** permite cambiar el precio diario, semanal y mensual.
 - **Gestor de trabajadores** (solo jefes): lista los trabajadores, con los botones **Editar**, **Eliminar** y **Cerrar**.
 - **Editar trabajador:** permite cambiar el usuario, la contraseña y si es **Jefe**.
 - **Acerca de:** muestra el nombre del programa, la versión y el autor.
@@ -124,6 +116,9 @@ Permite cambiar el precio diario, semanal y mensual.
 5. Pulsa **Crear**.
 
 **Resultado:** aparece «El cliente se ha creado con éxito» y el cliente se ve en la tabla.
+
+![Cliente creado](manual/cliente_creado_exito.png)
+![Actualización tabla clientes](manual/tabla_clientes_actuales.png)
 
 ### 5.2. Ver y editar un cliente
 
@@ -150,9 +145,7 @@ Permite cambiar el precio diario, semanal y mensual.
 
 **Resultado:** aparece «Se han actualizado los planes correctamente» y se cierra la ventana.
 
-### 5.5. Crear un trabajador
-
-**Crear un trabajador nuevo:** pulsa **Crear**, escribe el nombre de usuario, escribe la contraseña dos veces y vuelve a pulsar **Crear**. El trabajador se crea sin permisos de jefe.
+### 5.5. Crear un Nuevo Trabajador
 
 ### 5.6. Editar o eliminar un trabajador (solo jefes)
 
