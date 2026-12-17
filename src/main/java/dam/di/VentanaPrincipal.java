@@ -574,6 +574,7 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         // Carga los clientes de nuevo
         try {
             clientes = gestor.cargarClientes();
+            tfClientesTotales.setText(Config.MSG_CLIENTES_TOTALES + " " + clientes.size());
             filtrarClientes();
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
