@@ -12,5 +12,6 @@ public class Aplicacion {
 
     public static void main(String[] args) {
         java.awt.EventQueue.invokeLater(() -> new VentanaInicioSesion().setVisible(true));
+        
     }
 }
