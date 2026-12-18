@@ -129,7 +129,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         panelCentro.add(panelTrabajador);
 
-        panelContrasenia.setLayout(new java.awt.GridLayout(2, 0));
+        panelContrasenia.setLayout(new java.awt.GridLayout(3, 0));
 
         lbContrasenia.setBackground(new java.awt.Color(204, 204, 204));
         lbContrasenia.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
