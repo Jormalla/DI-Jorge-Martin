@@ -56,7 +56,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
     // <editor-fold defaultstate="collapsed" desc="Generated
-    // Code">//GEN-BEGIN:initComponents
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
         zonaDatos = new javax.swing.JPanel();
@@ -67,6 +67,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
         lbContrasenia2 = new javax.swing.JLabel();
         pwfContrasenia2 = new javax.swing.JPasswordField();
         lbObligatorio = new javax.swing.JLabel();
+        chkContrasena = new javax.swing.JCheckBox();
         zonaBotones = new javax.swing.JPanel();
         zonaCancelarSalir = new javax.swing.JPanel();
         btnSalir = new javax.swing.JButton();
@@ -81,7 +82,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
         setResizable(false);
 
         zonaDatos.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 70, 1, 70));
-        zonaDatos.setLayout(new java.awt.GridLayout(4, 2, 0, 20));
+        zonaDatos.setLayout(new java.awt.GridLayout(5, 2, 0, 20));
 
         lbTrabajador.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lbTrabajador.setText("Trabajador*:");
@@ -96,7 +97,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
         zonaDatos.add(lbContrasenia);
 
         pwfContrasenia1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pwfContrasenia1.setText("");
+        pwfContrasenia1.setText("jPasswordField1");
         zonaDatos.add(pwfContrasenia1);
 
         lbContrasenia2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -104,13 +105,17 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
         zonaDatos.add(lbContrasenia2);
 
         pwfContrasenia2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pwfContrasenia2.setText("");
+        pwfContrasenia2.setText("jPasswordField1");
         pwfContrasenia2.addActionListener(this::pwfContrasenia2ActionPerformed);
         zonaDatos.add(pwfContrasenia2);
 
         lbObligatorio.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         lbObligatorio.setText("* obligatorio");
         zonaDatos.add(lbObligatorio);
+
+        chkContrasena.setText("Mostrar contraseña");
+        chkContrasena.addActionListener(this::chkContrasenaActionPerformed);
+        zonaDatos.add(chkContrasena);
 
         getContentPane().add(zonaDatos, java.awt.BorderLayout.CENTER);
 
@@ -155,6 +160,11 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void chkContrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkContrasenaActionPerformed
+        pwfContrasenia1.setEchoChar(chkContrasena.isSelected() ? (char) 0 : '•');
+        pwfContrasenia2.setEchoChar(chkContrasena.isSelected() ? (char) 0 : '•');
+    }//GEN-LAST:event_chkContrasenaActionPerformed
 
     private void tfTrabajadorActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_tfTrabajadorActionPerformed
         // TODO add your handling code here:
@@ -262,6 +272,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnCrear;
     private javax.swing.JButton btnSalir;
+    private javax.swing.JCheckBox chkContrasena;
     private javax.swing.JLabel lbContrasenia;
     private javax.swing.JLabel lbContrasenia2;
     private javax.swing.JLabel lbObligatorio;

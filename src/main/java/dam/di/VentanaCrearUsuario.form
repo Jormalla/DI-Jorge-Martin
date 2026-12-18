@@ -41,7 +41,7 @@
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
         <Property name="columns" type="int" value="2"/>
-        <Property name="rows" type="int" value="4"/>
+        <Property name="rows" type="int" value="5"/>
         <Property name="verticalGap" type="int" value="20"/>
       </Layout>
       <SubComponents>
@@ -105,6 +105,14 @@
             </Property>
             <Property name="text" type="java.lang.String" value="* obligatorio"/>
           </Properties>
+        </Component>
+        <Component class="javax.swing.JCheckBox" name="chkContrasena">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Mostrar contrase&#xf1;a"/>
+          </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="chkContrasenaActionPerformed"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
