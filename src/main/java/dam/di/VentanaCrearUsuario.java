@@ -105,7 +105,7 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
         zonaDatos.add(lbContrasenia2);
 
         pwfContrasenia2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        pwfContrasenia2.setText("jPasswordField1");
+        pwfContrasenia2.setText("");
         pwfContrasenia2.addActionListener(this::pwfContrasenia2ActionPerformed);
         zonaDatos.add(pwfContrasenia2);
 
@@ -163,7 +163,6 @@ public class VentanaCrearUsuario extends javax.swing.JFrame {
 
     private void chkContrasenaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkContrasenaActionPerformed
         pwfContrasenia1.setEchoChar(chkContrasena.isSelected() ? (char) 0 : '•');
-        pwfContrasenia2.setEchoChar(chkContrasena.isSelected() ? (char) 0 : '•');
     }//GEN-LAST:event_chkContrasenaActionPerformed
 
     private void tfTrabajadorActionPerformed(java.awt.event.ActionEvent evt) {// GEN-FIRST:event_tfTrabajadorActionPerformed

@@ -113,7 +113,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         getContentPane().add(panelNorte, java.awt.BorderLayout.PAGE_START);
 
         panelCentro.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 50, 1, 50));
-        panelCentro.setLayout(new java.awt.GridLayout(4, 1, 0, 10));
+        panelCentro.setLayout(new java.awt.GridLayout(4, 1, 0, 5));
 
         panelTrabajador.setLayout(new java.awt.GridLayout(2, 0));
 
@@ -129,7 +129,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
 
         panelCentro.add(panelTrabajador);
 
-        panelContrasenia.setLayout(new java.awt.GridLayout(3, 0));
+        panelContrasenia.setLayout(new java.awt.GridLayout(2, 0));
 
         lbContrasenia.setBackground(new java.awt.Color(204, 204, 204));
         lbContrasenia.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -141,11 +141,11 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         contrasenia.addActionListener(this::contraseniaActionPerformed);
         panelContrasenia.add(contrasenia);
 
+        panelCentro.add(panelContrasenia);
+
         chkContrasena.setText("Mostrar contraseña");
         chkContrasena.addActionListener(this::chkContrasenaActionPerformed);
-        panelContrasenia.add(chkContrasena);
-
-        panelCentro.add(panelContrasenia);
+        panelCentro.add(chkContrasena);
 
         lbObligatorio.setFont(new java.awt.Font("Segoe UI", 0, 10)); // NOI18N
         lbObligatorio.setText("* Obligatorio");
@@ -154,7 +154,7 @@ public class VentanaInicioSesion extends javax.swing.JFrame {
         getContentPane().add(panelCentro, java.awt.BorderLayout.CENTER);
         panelCentro.getAccessibleContext().setAccessibleDescription("");
 
-        panelSur.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 30, 0));
+        panelSur.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 10, 0));
         java.awt.FlowLayout flowLayout1 = new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 50, 5);
         flowLayout1.setAlignOnBaseline(true);
         panelSur.setLayout(flowLayout1);
